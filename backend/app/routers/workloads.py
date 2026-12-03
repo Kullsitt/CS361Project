@@ -93,7 +93,7 @@ def get_officer_dashboard(
                 WHERE submission_id = ws.id AND is_selected IS TRUE
             ), 0) +
             COALESCE((
-                SELECT SUM(COALESCE(calculated_score, score, 0)) FROM professor_publications
+                SELECT SUM(COALESCE(calculated_score, 0)) FROM professor_publications
                 WHERE professor_id = ws.professor_id
             ), 0) AS m2_actual,
             COALESCE((
@@ -101,7 +101,7 @@ def get_officer_dashboard(
                 WHERE submission_id = ws.id AND is_selected IS TRUE
             ), 0) +
             COALESCE((
-                SELECT SUM(COALESCE(calculated_score, score, 0)) FROM professor_publications
+                SELECT SUM(COALESCE(calculated_score, 0)) FROM professor_publications
                 WHERE professor_id = ws.professor_id
             ), 0) AS m2_calc,
             COALESCE((
@@ -576,7 +576,7 @@ def inspect_professor_workload(
                     'ผู้เขียน' AS role,
                     COALESCE(journal_name, '') AS source,
                     100 AS share,
-                    COALESCE(calculated_score, score, 0) AS score,
+                    COALESCE(calculated_score, 0) AS score,
                     paper_url AS evidence_url
                 FROM professor_publications
                 WHERE professor_id::text = %s;
