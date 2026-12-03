@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" role="img" aria-labelledby="title description">
+  <title id="title">FRWS current AWS architecture</title>
+  <desc id="description">A browser loads a static S3 website over HTTP and calls FastAPI directly on EC2 over HTTP. EC2 connects to PostgreSQL on RDS over TCP 5432. RDS is not publicly accessible; its subnet group uses public subnets and its security group accepts traffic from the EC2 security group only.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#1b222a" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d5dde7"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity=".35"/>
+    </filter>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #f3f6fa; }
+      .title { font-size: 28px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #b7c1ce; }
+      .group-title { font-size: 16px; font-weight: 700; }
+      .node-title { font-size: 15px; font-weight: 700; }
+      .node-sub { font-size: 12px; fill: #d0d8e2; }
+      .small { font-size: 11px; fill: #bbc6d3; }
+      .pill { font-size: 11px; font-weight: 700; }
+      .card { filter: url(#shadow); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="820" fill="#0b0e12"/>
+  <rect width="1440" height="820" fill="url(#grid)"/>
+  <text x="48" y="52" class="title">FRWS — Current AWS Architecture</text>
+  <text x="48" y="78" class="subtitle">As-is view • No CloudFront or ALB • Confirmed network facts are called out</text>
+
+  <!-- AWS boundaries -->
+  <rect x="375" y="98" width="1015" height="652" rx="8" fill="#10151b" fill-opacity=".72" stroke="#c5ced8" stroke-width="1.5"/>
+  <rect x="402" y="125" width="955" height="598" rx="7" fill="none" stroke="#f05bb5" stroke-width="2"/>
+  <rect x="435" y="163" width="890" height="530" rx="6" fill="none" stroke="#20b9be" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="390" y="83" width="154" height="30" rx="4" fill="#202a34" stroke="#c5ced8"/>
+  <text x="405" y="103" class="group-title">AWS Cloud / Account</text>
+  <rect x="451" y="148" width="178" height="30" rx="4" fill="#0e3034" stroke="#20b9be"/>
+  <text x="466" y="168" class="group-title" fill="#5be0e1">Region: us-east-1</text>
+
+  <!-- User and browser -->
+  <g class="card">
+    <rect x="42" y="320" width="250" height="145" rx="10" fill="#151c24" stroke="#d3dce6" stroke-width="1.5"/>
+    <circle cx="82" cy="359" r="13" fill="none" stroke="#f3f6fa" stroke-width="1.5"/>
+    <path d="M57 409c2-20 11-29 25-29s23 9 25 29c0 3-2 5-5 5H62c-3 0-5-2-5-5z" fill="none" stroke="#f3f6fa" stroke-width="1.5"/>
+    <text x="119" y="359" class="node-title">Web User</text>
+    <text x="119" y="381" class="node-sub">Browser</text>
+    <text x="62" y="443" class="small">Outside AWS account / VPC</text>
+  </g>
+
+  <!-- S3 static website -->
+  <g class="card">
+    <rect x="485" y="260" width="225" height="190" rx="9" fill="#182017" stroke="#8eb52b" stroke-width="2"/>
+    <rect x="485" y="260" width="225" height="36" rx="9" fill="#344b12"/>
+    <path d="M485 279v17h225v-17" fill="#344b12"/>
+    <text x="503" y="284" class="node-title" fill="#dbf29a">Amazon S3 Bucket</text>
+    <path d="M508 326h43l-5 48c-1 8-31 8-33 0z" fill="#6c9218" stroke="#172006" stroke-width="2.5"/>
+    <ellipse cx="529.5" cy="326" rx="21.5" ry="6.5" fill="#9bc52c" stroke="#172006" stroke-width="2.5"/>
+    <text x="566" y="338" class="node-title">Static Frontend</text>
+    <text x="566" y="359" class="node-sub">HTML • CSS • JavaScript</text>
+    <rect x="502" y="393" width="190" height="23" rx="11" fill="#263814"/>
+    <text x="597" y="409" text-anchor="middle" class="pill" fill="#d8ee9a">Website endpoint • HTTP</text>
+    <text x="597" y="436" text-anchor="middle" class="small">Direct from browser • no CloudFront</text>
+  </g>
+
+  <!-- VPC boundary; precise subnet membership is not verified -->
+  <rect x="745" y="218" width="555" height="430" rx="12" fill="#101922" fill-opacity=".7" stroke="#44b8ce" stroke-width="2" stroke-dasharray="9 5"/>
+  <rect x="764" y="203" width="278" height="30" rx="5" fill="#10303a" stroke="#44b8ce"/>
+  <text x="779" y="223" class="group-title" fill="#8deafa">VPC — confirm EC2/RDS placement</text>
+
+  <!-- EC2 API -->
+  <g class="card">
+    <rect x="775" y="335" width="235" height="190" rx="9" fill="#2b1d12" stroke="#ed7d10" stroke-width="2"/>
+    <rect x="775" y="335" width="235" height="36" rx="9" fill="#7c3e08"/>
+    <path d="M775 354v17h235v-17" fill="#7c3e08"/>
+    <text x="793" y="359" class="node-title" fill="#ffd1a0">Amazon EC2 Instance</text>
+    <rect x="798" y="397" width="48" height="48" fill="#e8750b" stroke="#17100a" stroke-width="2"/>
+    <rect x="811" y="410" width="22" height="22" fill="none" stroke="#17100a" stroke-width="2"/>
+    <path d="M806 405v-7M816 405v-7M826 405v-7M836 405v-7M806 444v7M816 444v7M826 444v7M836 444v7M793 407h-7M793 417h-7M793 427h-7M793 437h-7M846 407h7M846 417h7M846 427h7M846 437h7" stroke="#17100a" stroke-width="2"/>
+    <text x="861" y="408" class="node-title">FastAPI + Uvicorn</text>
+    <text x="861" y="429" class="node-sub">Backend API</text>
+    <rect x="795" y="465" width="195" height="22" rx="11" fill="#48270e"/>
+    <text x="892" y="480" text-anchor="middle" class="pill" fill="#ffd1a0">Direct URL • HTTP • no ALB</text>
+    <text x="892" y="510" text-anchor="middle" class="small">EC2 subnet / inbound rules: verify</text>
+  </g>
+
+  <!-- RDS subnet group and database -->
+  <rect x="1030" y="288" width="248" height="325" rx="9" fill="#211626" stroke="#d953df" stroke-width="1.8" stroke-dasharray="7 4"/>
+  <text x="1045" y="314" class="group-title" fill="#f3adf5">RDS DB Subnet Group</text>
+  <text x="1045" y="335" class="small">Uses public subnets</text>
+  <g class="card">
+    <rect x="1045" y="352" width="218" height="237" rx="8" fill="#29172b" stroke="#ed58ed" stroke-width="2"/>
+    <rect x="1045" y="352" width="218" height="36" rx="8" fill="#6a176d"/>
+    <path d="M1045 370v18h218v-18" fill="#6a176d"/>
+    <text x="1062" y="376" class="node-title" fill="#ffd6ff">Amazon RDS</text>
+    <ellipse cx="1080" cy="420" rx="19" ry="7" fill="#f4a8f4" stroke="#241125" stroke-width="2"/>
+    <path d="M1061 420v29c0 6 38 6 38 0v-29M1061 434c0 7 38 7 38 0" fill="none" stroke="#241125" stroke-width="2"/>
+    <text x="1110" y="423" class="node-title">PostgreSQL</text>
+    <text x="1110" y="444" class="node-sub">Database</text>
+    <line x1="1060" y1="464" x2="1248" y2="464" stroke="#744b78"/>
+    <text x="1060" y="488" class="node-sub">Publicly accessible: No</text>
+    <text x="1060" y="515" class="small">RDS SG ingress:</text>
+    <text x="1060" y="533" class="small">TCP 5432 from EC2 SG only</text>
+    <text x="1060" y="565" class="small">Not a private subnet group</text>
+  </g>
+
+  <!-- Data flows -->
+  <path d="M292 352C360 335 415 337 485 337" fill="none" stroke="#d5dde7" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="332" y="306" width="118" height="23" rx="11" fill="#202a34"/>
+  <text x="391" y="322" text-anchor="middle" class="pill">HTTP • website</text>
+
+  <path d="M292 421C432 504 612 500 775 454" fill="none" stroke="#d5dde7" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="452" y="472" width="242" height="24" rx="12" fill="#202a34"/>
+  <text x="573" y="489" text-anchor="middle" class="pill">HTTP • direct API URL • no ALB</text>
+
+  <path d="M1010 430H1045" fill="none" stroke="#d5dde7" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="986" y="393" width="104" height="23" rx="11" fill="#202a34"/>
+  <text x="1038" y="409" text-anchor="middle" class="pill">TCP 5432</text>
+
+  <!-- Security and scope note -->
+  <rect x="50" y="710" width="1340" height="70" rx="9" fill="#211b12" stroke="#d6aa59" stroke-width="1.5"/>
+  <text x="72" y="737" class="node-title" fill="#ffdb9c">Security / trust-boundary notes</text>
+  <text x="72" y="759" class="node-sub">Browser-facing traffic uses HTTP (not encrypted). RDS is not publicly accessible; its SG allows TCP 5432 only from the EC2 SG.</text>
+  <text x="72" y="776" class="small">VPC membership and EC2 subnet/inbound rules are marked for verification; do not treat them as confirmed until checked in AWS.</text>
+</svg>

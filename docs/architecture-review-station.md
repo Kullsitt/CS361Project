@@ -6,11 +6,12 @@
 
 ## Architecture snapshot
 
-![Original FRWS architecture diagram](../architecture-current.png)
+![FRWS current AWS architecture](./system-architecture.svg)
 
-The image is the project team's original diagram. Use the verified facts below
-as callouts next to it in Miro; do not imply that the image shows controls it
-does not depict.
+The [original project image](../architecture-current.png) is preserved. The
+diagram above keeps its AWS-style icons and visual grouping while adding the
+verified HTTP flows and RDS access controls. The VPC label explicitly marks
+placement details that still need confirmation.
 
 ### Verified current paths
 

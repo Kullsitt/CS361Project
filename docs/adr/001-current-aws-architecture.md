@@ -52,5 +52,7 @@ These are alternatives for evaluation, not components currently deployed.
   group only.
 - Confirm EC2 subnet placement and inbound rules before claiming the API is
   restricted to intended clients.
+- Confirm whether EC2 and RDS share the VPC represented in the diagram; the
+  current VPC boundary is marked for verification.
 - Confirm the latest database readiness and browser end-to-end behavior before
   presenting the demo as complete.

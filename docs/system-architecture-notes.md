@@ -41,8 +41,8 @@ deployment fails.
   `scripts/deploy_from_github.py`.
 - The documented deployment process deploys the backend only. It does not
   publish the frontend or apply database migrations.
-- `backend/app/main.py` does not currently mount `public/` as static files.
-  Therefore the actual frontend hosting location must be confirmed separately.
+- `backend/app/main.py` does not mount `public/` as static files; the frontend
+  is hosted separately on the S3 static website endpoint.
 - The checked-in deployment model uses systemd on EC2; the repository contains
   no Docker/ECS/EKS or Lambda deployment configuration.
 
@@ -57,12 +57,10 @@ deployment fails.
 
 ## Diagram
 
-![Original project architecture diagram](../architecture-current.png)
+![FRWS current AWS architecture](./system-architecture.svg)
 
-The image above is embedded unchanged. It shows the high-level components and
-flows, but does not show the VPC boundary, HTTP protocol, RDS public-access
-setting, public DB subnet group, or the RDS security-group source restriction.
-State those verified details separately during the presentation.
+The original project image is preserved at
+[architecture-current.png](../architecture-current.png).
 
 Miro-ready station content and the current-state ADR are in
 [architecture-review-station.md](./architecture-review-station.md) and
