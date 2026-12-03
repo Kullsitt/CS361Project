@@ -59,8 +59,8 @@ deployment fails.
 
 ![FRWS current AWS architecture](./system-architecture.svg)
 
-The original project image is preserved at
-[architecture-current.png](../architecture-current.png).
+This is a redrawn as-is view with AWS-style icons; it does not add CloudFront or
+an ALB that are absent from the current path.
 
 Miro-ready station content and the current-state ADR are in
 [architecture-review-station.md](./architecture-review-station.md) and

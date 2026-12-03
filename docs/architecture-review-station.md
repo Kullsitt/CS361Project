@@ -8,10 +8,9 @@
 
 ![FRWS current AWS architecture](./system-architecture.svg)
 
-The [original project image](../architecture-current.png) is preserved. The
-diagram above keeps its AWS-style icons and visual grouping while adding the
-verified HTTP flows and RDS access controls. The VPC label explicitly marks
-placement details that still need confirmation.
+The diagram uses AWS-style icons and visual grouping similar to the project
+sketch while adding the verified HTTP flows and RDS access controls. The VPC
+label explicitly marks placement details that still need confirmation.
 
 ### Verified current paths
 
