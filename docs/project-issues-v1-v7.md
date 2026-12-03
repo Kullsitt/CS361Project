@@ -1,7 +1,26 @@
 # ชุด GitHub Issues โครงการ FRWS (แบ่งตาม V1 – V7)
 > **โจทย์ที่ 2: ระบบผลงานและภาระงานอาจารย์ (Faculty Output & Workload Management System)**  
 > วิชา CS361: สถาปัตยกรรมซอฟต์แวร์และคลาวด์  
-> ชุด Issue นี้ถูกปรับปรุงและเขียนขึ้นใหม่ให้ตรงตามเกณฑ์มาตรฐานสากล (Agile / GitHub Issues) โดยครอบคลุม User Story, Functional Requirements (FR1–FR10), Acceptance Criteria (DoD), รายละเอียดเชิงเทคนิค และสถาปัตยกรรมของแต่ละ Version อย่างสมบูรณ์
+> ชุด Issue นี้ถูกปรับปรุงและเขียนขึ้นใหม่ให้ตรงตามเกณฑ์มาตรฐานสากล โดยครอบคลุมทั้งแบบครบชุดตามรูปแบบวิชา (`Define Project & Direction`, `Define System Boundary`, และ `Implementation Issues` ย่อยใน `scripts/github_issues_v1_v7.json`) พร้อมสคริปต์ซิงก์ขึ้น GitHub โดยตรง
+
+## 🚀 วิธีอัปเดตและสร้าง Issue V1–V7 เข้า GitHub อัตโนมัติ
+
+ข้อมูล Issue มาตรฐานครบทุก Version (ปรับปรุง `#1`–`#14` ของ V1–V2 และสร้างใหม่สำหรับ V3–V7 พร้อม Milestones & Labels) ถูกเก็บไว้ที่ `scripts/github_issues_v1_v7.json` และมีสคริปต์ `scripts/sync_github_issues.py` สำหรับส่งขึ้น GitHub
+
+1. **ทดสอบดูรายการก่อนยิงจริง (Dry-run):**
+   ```powershell
+   python scripts/sync_github_issues.py
+   ```
+2. **สร้าง/อัปเดตเข้า GitHub (`Kullsitt/CS361Project`) จริง:**
+   - สร้าง GitHub Personal Access Token (Fine-grained PAT ที่ให้สิทธิ์ `Issues: Read and write` เฉพาะ repo นี้)
+   - รันคำสั่งใน PowerShell:
+     ```powershell
+     $env:GITHUB_TOKEN = "YOUR_GITHUB_TOKEN"
+     python scripts/sync_github_issues.py --apply
+     Remove-Item Env:GITHUB_TOKEN
+     ```
+   - หากต้องการให้ทุก Issue/Milestone เปิดเป็น `open` ทั้งหมด ให้เพิ่ม `--all-open`
+   - หากไม่ต้องการแก้ Issue เก่า `#1`–`#14` ให้เพิ่ม `--skip-existing-updates`
 
 ---
 

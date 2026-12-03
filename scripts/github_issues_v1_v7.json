@@ -1,0 +1,322 @@
+{
+  "repo": "Kullsitt/CS361Project",
+  "labels": [
+    {"name": "v1", "color": "0e8a16", "description": "V1 - Faculty Profile / Public Output"},
+    {"name": "v2", "color": "1d76db", "description": "V2 - Faculty Output Repository"},
+    {"name": "v3", "color": "5319e7", "description": "V3 - Secure Faculty Workspace"},
+    {"name": "v4", "color": "b60205", "description": "V4 - Department Reporting & Aggregation"},
+    {"name": "v5", "color": "fbca04", "description": "V5 - Automation & CI/CD"},
+    {"name": "v6", "color": "d93f0b", "description": "V6 - Performance & Cost"},
+    {"name": "v7", "color": "006b75", "description": "V7 - Integrated System & Architecture"},
+    {"name": "planning", "color": "c5def5", "description": "Project direction and scope"},
+    {"name": "architecture", "color": "bfd4f2", "description": "System boundary and architecture"},
+    {"name": "frontend", "color": "7057ff", "description": "HTML/CSS/JS user interface"},
+    {"name": "backend", "color": "0075ca", "description": "FastAPI backend and business logic"},
+    {"name": "database", "color": "0052cc", "description": "PostgreSQL schema and migrations"},
+    {"name": "api", "color": "1d76db", "description": "REST API endpoints"},
+    {"name": "security", "color": "b60205", "description": "Authentication, RBAC, data protection"},
+    {"name": "dashboard", "color": "e99695", "description": "Officer and teacher dashboards"},
+    {"name": "export", "color": "0e8a16", "description": "CSV and report export"},
+    {"name": "devops", "color": "f9d0c4", "description": "Deployment and infrastructure"},
+    {"name": "ci-cd", "color": "fef2c0", "description": "GitHub Actions CI pipeline"},
+    {"name": "automation", "color": "fbca04", "description": "Automated deployment and scripts"},
+    {"name": "performance", "color": "d93f0b", "description": "Profiling and latency optimization"},
+    {"name": "cost-optimization", "color": "c2e0c6", "description": "Cloud cost analysis and sizing"},
+    {"name": "integration", "color": "5319e7", "description": "End-to-end system integration"},
+    {"name": "testing", "color": "bfdadc", "description": "Unit, database, and acceptance tests"},
+    {"name": "documentation", "color": "d4c5f9", "description": "System and architecture docs"},
+    {"name": "duplicate", "color": "cfd3d7", "description": "Duplicate issue"}
+  ],
+  "milestones": [
+    {"title": "V1 - Information Service", "state": "closed", "description": "V1 - Faculty Profile / Public Output (FR1, FR10)"},
+    {"title": "V2 - Faculty Output Repository", "state": "closed", "description": "V2 - Multi-year Repository & Evidence Storage (FR2, FR3, FR4, FR10)"},
+    {"title": "V3 - Secure Faculty Workspace", "state": "closed", "description": "V3 - Authentication, RBAC & Verification Workflow (FR3, FR4, FR5, FR6)"},
+    {"title": "V4 - Department Reporting & Aggregation", "state": "open", "description": "V4 - Department Dashboard, Aggregation & CSV Export (FR7, FR8, FR9)"},
+    {"title": "V5 - Automation", "state": "closed", "description": "V5 - CI/CD Pipeline, Automated Deployment & IaC"},
+    {"title": "V6 - Performance & Cost", "state": "open", "description": "V6 - Critical Path Profiling, Optimization & Cloud Cost Trade-offs"},
+    {"title": "V7 - Integrated System", "state": "open", "description": "V7 - End-to-End Integration & Well-Architected Review (FR1-FR10)"}
+  ],
+  "update_existing": [
+    {
+      "number": 1,
+      "title": "Define Project and V1 Direction",
+      "milestone": "V1 - Information Service",
+      "labels": ["v1", "planning"],
+      "state": "closed",
+      "body": "### Primary User\n- บุคคลทั่วไป นักศึกษา และบุคลากรที่ต้องการค้นหาประวัติอาจารย์และผลงานวิชาการที่เป็นปัจจุบัน\n\n### Problem\n- ข้อมูลผลงานของอาจารย์กระจายอยู่ในหลายไฟล์และหลายแหล่งข้อมูล (เช่น เอกสารสาขา, Google Scholar, OpenAlex)\n- การรวบรวม ตรวจสอบ และสืบค้นข้อมูลในแต่ละปีใช้เวลานาน เกิดข้อมูลซ้ำซ้อนหรือไม่ครบถ้วน\n\n### Current Situation\n- ยังไม่มีหน้าเว็บกลางของสาขาวิชาสำหรับสืบค้นประวัติ ความเชี่ยวชาญ และผลงานวิจัยที่เผยแพร่สาธารณะได้โดยตรง\n\n### Desired Outcome\n- ผู้ใช้ทั่วไปสามารถค้นหาข้อมูลอาจารย์ ดูความเชี่ยวชาญ และดูรายการผลงานวิชาการที่เป็นปัจจุบันได้ทันทีโดยไม่ต้องเข้าสู่ระบบ\n\n### Project Vision\n- พัฒนาระบบกลาง **Faculty Research & Workload Management System (FRWS)** เพื่อรวบรวม บริหารจัดการ ตรวจสอบ และสรุปผลผลงานและภาระงานของคณาจารย์อย่างเป็นระบบตั้งแต่ V1–V7\n\n### V1 Direction (FR1, FR10)\n- เปิดให้ผู้ใช้ทั่วไปดูข้อมูลประวัติอาจารย์ ความเชี่ยวชาญ การศึกษา ช่องทางติดต่อ และผลงานวิชาการที่กำหนดให้เผยแพร่ได้\n- นำเข้าข้อมูลอาจารย์และผลงานวิจัยจากแหล่งข้อมูลภายนอก (OpenAlex) ลงฐานข้อมูลกลาง\n\n### Assumptions\n- ข้อมูลประวัติอาจารย์และผลงานตีพิมพ์สามารถเผยแพร่สู่สาธารณะได้โดยไม่เปิดเผยข้อมูลลับส่วนบุคคล\n\n### To Validate\n- ข้อมูลส่วนใดของอาจารย์ที่อนุญาตให้เผยแพร่สาธารณะได้ใน V1\n- ความถี่ในการอัปเดตข้อมูลผลงานตีพิมพ์จากแหล่งข้อมูลภายนอก"
+    },
+    {
+      "number": 2,
+      "title": "Define V1 System Boundary",
+      "milestone": "V1 - Information Service",
+      "labels": ["v1", "architecture"],
+      "state": "closed",
+      "body": "### Goal\n- นิยามขอบเขตการทำงานของระบบ **V1 – Faculty Profile / Public Output** เพื่อระบุความรับผิดชอบ ผู้มีส่วนได้ส่วนเสีย ระบบภายนอก และการไหลของข้อมูล\n\n### V1 Context\n- ผู้ใช้ทั่วไปและนักศึกษาสามารถเข้าดูข้อมูลประวัติ ความเชี่ยวชาญ และผลงานวิจัยของอาจารย์แบบ Read-Only โดยไม่ต้องเข้าสู่ระบบ\n\n### Inside the System\n- ฐานข้อมูลประวัติอาจารย์ ความเชี่ยวชาญ ประวัติการศึกษา และผลงานวิจัย (`professors`, `publications`, `professor_publications`)\n- Public Read-Only REST API (`GET /api/professors`, `GET /api/publications`)\n- หน้าเว็บสาธารณะ `index.html` และ `teacher.html`\n\n### Outside the System\n- ระบบเข้าสู่ระบบและจัดการสิทธิ์ตามบทบาท (จะทำใน V3)\n- การกรอก/แก้ไขภาระงานและการอนุมัติข้อมูลภายใน (จะทำใน V2–V3)\n- การสรุปคะแนนและส่งออกรายงานระดับสาขาวิชา (จะทำใน V4)\n\n### External Actors\n- ผู้ใช้ทั่วไป / นักศึกษา / บุคลากรภายนอก (ค้นหาและดูโปรไฟล์อาจารย์)\n\n### External Systems / Data Sources\n- OpenAlex API และไฟล์ข้อมูลประวัติคณาจารย์ของสาขาวิชา\n\n### Boundary Flows\n- **External Data Source → System:** ข้อมูลอาจารย์และรายการผลงานตีพิมพ์จาก OpenAlex / Data Pipeline\n- **User → System:** คำค้นหาชื่ออาจารย์ ความเชี่ยวชาญ และการเลือกดูโปรไฟล์รายบุคคล\n- **System → User:** รายชื่อคณาจารย์ โปรไฟล์ประวัติ ความเชี่ยวชาญ และรายการผลงานวิจัยพร้อมลิงก์อ้างอิง\n\n### Data Ownership / Source of Truth\n- ข้อมูลโปรไฟล์สาธารณะและผลงานตีพิมพ์ที่นำเข้าลงฐานข้อมูลกลาง (PostgreSQL RDS) เป็นแหล่งอ้างอิงหลักสำหรับหน้าเว็บ V1\n\n### Assumptions / To Validate\n- ต้องไม่ส่งคืนข้อมูลลับเช่น `password_hash` จาก Public Endpoints\n\n### Grill Questions / Challenges\n- ต้องแยกข้อมูลสาธารณะออกจากข้อมูลภายในอย่างไรเมื่อขยายสู่ V2–V3?\n\n### Decisions After Grill\n- กำหนดให้ Public Endpoints คัดเฉพาะคอลัมน์สาธารณะ (Allowlist) และห้ามให้ Browser เชื่อมต่อ RDS โดยตรง"
+    },
+    {
+      "number": 3,
+      "title": "Issue 1: Database Setup & Data Ingestion",
+      "milestone": "V1 - Information Service",
+      "labels": ["v1", "database"],
+      "state": "closed",
+      "body": "### รายละเอียด\nออกแบบฐานข้อมูล PostgreSQL บน AWS RDS สำหรับจัดเก็บประวัติอาจารย์และผลงานวิจัยสาธารณะ พร้อมสคริปต์นำเข้าข้อมูลตั้งต้นของสาขาวิชาและผลงานจาก OpenAlex\n\n### Tasks\n- [x] ออกแบบตาราง `professors` สำหรับเก็บชื่อ-สกุล ไทย/อังกฤษ ตำแหน่งวิชาการ ความเชี่ยวชาญ การศึกษา และช่องทางติดต่อ\n- [x] ออกแบบตาราง `publications` และ `professor_publications` สำหรับเก็บผลงานตีพิมพ์และผู้ร่วมวิจัย\n- [x] พัฒนา Data Ingestion Pipeline ดึงข้อมูลผลงานจาก OpenAlex และนำเข้าสู่ฐานข้อมูล\n- [x] ตรวจสอบความถูกต้องและความปลอดภัยไม่ให้มีข้อมูลลับในข้อมูลสาธารณะ\n\n### Acceptance Criteria\n- ตารางฐานข้อมูลถูกสร้างและพร้อมใช้งานบน PostgreSQL RDS\n- สคริปต์นำเข้าข้อมูลอาจารย์และผลงานตีพิมพ์ทำงานสำเร็จโดยไม่เกิดข้อมูลซ้ำ"
+    },
+    {
+      "number": 4,
+      "title": "Issue 2: Develop Public Read-Only APIs",
+      "milestone": "V1 - Information Service",
+      "labels": ["v1", "backend", "api"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนา FastAPI Read-Only Endpoints สำหรับให้บริการข้อมูลประวัติอาจารย์และผลงานวิจัยแก่หน้าเว็บสาธารณะโดยไม่ต้องยืนยันตัวตน (Public Access)\n\n### Tasks\n- [x] พัฒนา `GET /api/professors` รองรับตัวกรอง `department` และ `faculty`\n- [x] พัฒนา `GET /api/professors/{prof_id}` สำหรับดึงรายละเอียดโปรไฟล์รายบุคคล\n- [x] พัฒนา `GET /api/publications` และ `GET /api/publications/professor/{prof_id}` สำหรับดึงผลงานวิจัย\n- [x] ตรวจสอบว่า API ไม่เปิดเผยคอลัมน์ที่ละเอียดอ่อนเช่น `password_hash`\n\n### Acceptance Criteria\n- บุคคลทั่วไปสามารถเรียกดู API ได้โดยไม่ต้องใช้ Token\n- โครงสร้าง JSON ตอบกลับตรงตามที่ Frontend ใช้งานได้จริง"
+    },
+    {
+      "number": 5,
+      "title": "Issue 3: Build Faculty Directory & Search UI",
+      "milestone": "V1 - Information Service",
+      "labels": ["v1", "frontend"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนาหน้าเว็บหลัก (`public/index.html`, `public/js/index.js`) แสดงรายชื่อคณาจารย์ทั้งหมดในสาขาวิชา พร้อมช่องค้นหาและตัวกรอง\n\n### Tasks\n- [x] ออกแบบและพัฒนาหน้าแสดงการ์ดรายชื่ออาจารย์\n- [x] เพิ่มระบบค้นหาแบบ Real-time ตามชื่อ-สกุล หรือความเชี่ยวชาญ\n- [x] เชื่อมต่อ API `GET /api/professors` เพื่อแสดงข้อมูลจริงจากฐานข้อมูล\n\n### Acceptance Criteria\n- ผู้ใช้ทั่วไปเข้าหน้าเว็บและเห็นรายชื่ออาจารย์ได้ทันทีโดยไม่ต้อง Login\n- พิมพ์คำค้นหาแล้วผลลัพธ์กรองได้ถูกต้องและลิงก์ไปยังหน้าโปรไฟล์ได้"
+    },
+    {
+      "number": 6,
+      "title": "Issue 4: Build Faculty Profile & Research Details UI",
+      "milestone": "V1 - Information Service",
+      "labels": ["v1", "frontend"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนาหน้าโปรไฟล์อาจารย์รายบุคคล (`public/teacher.html`, `public/js/teacherScript.js`) แสดงประวัติ ความเชี่ยวชาญ ประวัติการศึกษา ช่องทางติดต่อ และรายการผลงานวิจัย\n\n### Tasks\n- [x] แสดงข้อมูล About, Expertise, Research Interests, Education และ Contact\n- [x] แสดงรายการผลงานวิจัยที่เผยแพร่พร้อมปีที่ตีพิมพ์ แหล่งเผยแพร่ และลิงก์ DOI/URL\n- [x] จัดการกรณีอาจารย์ยังไม่มีผลงานวิจัยหรือข้อมูลบางส่วนว่างให้แสดงผลอย่างเหมาะสม\n\n### Acceptance Criteria\n- หน้าโปรไฟล์แสดงรายละเอียดของอาจารย์ตาม `id` ที่ส่งผ่าน URL ได้ถูกต้อง\n- ไม่มี Error เมื่อข้อมูลบางช่องเป็นค่าว่าง"
+    },
+    {
+      "number": 8,
+      "title": "Define Project and V2 Direction",
+      "milestone": "V2 - Faculty Output Repository",
+      "labels": ["v2", "planning"],
+      "state": "closed",
+      "body": "### Primary User\n- อาจารย์ เจ้าหน้าที่สาขาวิชา ผู้บริหารสาขาวิชา และผู้ใช้งานทั่วไปที่ดูข้อมูลที่เผยแพร่\n\n### Problem\n- ข้อมูลผลงานและภาระงานอาจารย์ (การสอน งานวิจัย งานบริหาร งานบริการวิชาการ และการดูแลนักศึกษา) กระจัดกระจายอยู่ในหลายไฟล์\n- ขาดคลังข้อมูลกลาง (Repository) ที่จัดเก็บแยกตามปีการศึกษาและภาคการศึกษา ทำให้ยากต่อการค้นหา กรอง และตรวจสอบย้อนหลัง\n\n### Current Situation\n- V1 รองรับเพียงประวัติอาจารย์และผลงานตีพิมพ์สาธารณะแบบ Read-Only\n- ยังไม่มีตารางจัดเก็บภาระงานทั้ง 5 หมวดและข้อมูลหลักฐานประกอบแบบหลายปีการศึกษา\n\n### Desired Outcome\n- ระบบมี **Faculty Output Repository** ที่จัดเก็บภาระงานทุกหมวดหมู่รองรับหลายปีการศึกษา พร้อมหลักฐานประกอบ และสามารถค้นหา/กรองตามเงื่อนไขได้อย่างเป็นระบบ\n\n### Project Vision\n- สร้างแหล่งจัดเก็บข้อมูลกลาง (Single Source of Truth) ที่เชื่อมโยงอาจารย์ ปีการศึกษา ประเภทภาระงาน และหลักฐานเข้าด้วยกัน เพื่อรองรับระบบสิทธิ์ใน V3 และการออกรายงานใน V4\n\n### V2 Direction (FR2, FR3, FR4, FR10)\n- **Multi-Category Repository:** รองรับข้อมูลการสอน โครงงาน/วิทยานิพนธ์ งานวิชาการ งานบริหาร งานบริการ และคะแนนพิเศษ\n- **Multi-Academic Year:** รองรับการจัดเก็บและค้นหาแยกตามปีการศึกษาและภาคเรียน (1, 2, ฤดูร้อน)\n- **Evidence Storage:** รองรับลิงก์หลักฐาน (`evidence_url`) และชื่อไฟล์ประกอบ (`attachment_names`)\n- **Search & Filter:** ค้นหาและกรองภาระงานตามหมวดหมู่ ปีการศึกษา และคำสำคัญ\n\n### Assumptions\n- โครงสร้างภาระงานแต่ละหมวดมีฟิลด์เฉพาะที่ต่างกัน (เช่น หน่วยกิต จำนวนนักศึกษา ร้อยละการมีส่วนร่วม งบประมาณ)\n\n### To Validate\n- ประเภทและฟิลด์ที่จำเป็นของแต่ละหมวดภาระงานตามเกณฑ์จริงของสาขาวิชาและมหาวิทยาลัย"
+    },
+    {
+      "number": 9,
+      "title": "Define V2 System Boundary",
+      "milestone": "V2 - Faculty Output Repository",
+      "labels": ["v2", "architecture"],
+      "state": "closed",
+      "body": "### Goal\n- นิยามขอบเขตของ **V2 – Faculty Output Repository** เพื่อขยายระบบจากโปรไฟล์สาธารณะไปสู่คลังจัดเก็บผลงานและภาระงานหลายปีการศึกษา\n\n### V2 Context\n- คลังข้อมูลกลางที่จัดเก็บและเรียกดูภาระงานอาจารย์ทุกประเภทแยกตามปีการศึกษา ภาคการศึกษา และหมวดภาระงาน พร้อมหลักฐานประกอบ\n\n### Inside the System\n- โครงสร้างฐานข้อมูลภาระงานครบทุกหมวดหมู่ (`workload_submissions`, `teaching_workloads`, `student_project_supervisions`, `thesis_supervisions`, `academic_work_items`, `administrative_work_items`, `service_work_items`, `extra_score_items`)\n- API สำหรับสืบค้นและคัดกรองภาระงานตามหมวดหมู่และเงื่อนไข\n- UI สำหรับเรียกดูและค้นหาภาระงานแยกตามหมวดหมู่และปีการศึกษา\n\n### Outside the System\n- ระบบ Login และการกำหนดสิทธิ์ตามบทบาท RBAC (ดำเนินการใน V3)\n- กระบวนการส่งกลับแก้ไขและอนุมัติแบบฟอร์ม (ดำเนินการใน V3)\n- การสรุปรวมคะแนนและส่งออกรายงานระดับสาขาวิชา (ดำเนินการใน V4)\n\n### External Actors\n- ผู้ใช้ทั่วไป / นักศึกษา (ดูข้อมูลที่ได้รับอนุมัติให้เผยแพร่)\n- อาจารย์ / เจ้าหน้าที่สาขาวิชา (ผู้เตรียมข้อมูลและสืบค้นรายการภาระงาน)\n\n### External Systems / Data Sources\n- ไฟล์หลักฐานภายนอกผ่าน URL / เอกสารอ้างอิงของอาจารย์\n- ข้อมูลภาระงานจากแบบฟอร์มหรือไฟล์เดิมของสาขาวิชา\n\n### Boundary Flows\n- **External Source → System:** รายการภาระงานหลายปีการศึกษา หลักฐาน URL และข้อมูลประกอบ\n- **User → System:** ตัวกรองหมวดภาระงาน ปีการศึกษา และคำค้นหารหัสวิชา/ชื่องาน\n- **System → User:** รายการภาระงานที่ผ่านการคัดกรอง พร้อมรายละเอียดและลิงก์หลักฐาน\n\n### Data Ownership / Source of Truth\n- ตารางใน PostgreSQL RDS ที่ผูกกับ `workload_submissions` เป็น Source of Truth กลางของภาระงานแต่ละรอบการศึกษา\n\n### Assumptions / To Validate\n- ต้องแยกตารางตามโครงสร้างข้อมูลจริงแทนการยัดลงตารางเดียวเพื่อรักษาความถูกต้องของชนิดข้อมูล\n\n### Grill Questions / Challenges\n- จะรักษาความสมบูรณ์ของข้อมูลเดิมเมื่อต้องขยายคอลัมน์เพิ่มจาก Schema ตั้งต้นอย่างไร?\n\n### Decisions After Grill\n- ใช้ Additive SQL Migration (`001_dashboard_fields.sql`) และ Mapping Layer ใน Backend เพื่อรองรับทั้งข้อมูลเดิมและข้อมูลใหม่โดยไม่ทำลายแถวข้อมูลเดิม"
+    },
+    {
+      "number": 10,
+      "title": "[Duplicate of #11] Issue 1: V2 Database Extension & Repository Data Ingestion",
+      "milestone": "V2 - Faculty Output Repository",
+      "labels": ["v2", "duplicate"],
+      "state": "closed",
+      "body": "> **หมายเหตุ:** Issue นี้ซ้ำกับ #11 (`Issue 5: V2 Database Extension & Repository Data Ingestion`) และถูกสร้างไว้โดยไม่มีรายละเอียด จึงปิดไว้เพื่ออ้างอิงไปยัง #11 แทน"
+    },
+    {
+      "number": 11,
+      "title": "Issue 5: V2 Database Extension & Repository Data Ingestion",
+      "milestone": "V2 - Faculty Output Repository",
+      "labels": ["v2", "database"],
+      "state": "closed",
+      "body": "### รายละเอียด\nขยายโครงสร้างฐานข้อมูล PostgreSQL เพื่อรองรับการจัดเก็บภาระงานอาจารย์ครบทุกหมวดหมู่รองรับหลายปีการศึกษา พร้อมข้อมูลหลักฐานประกอบและสคริปต์ Migration\n\n### Tasks\n- [x] ออกแบบและเชื่อมความสัมพันธ์ตาราง `workload_submissions` ร่วมกับตารางย่อยทั้ง 5 หมวด (`teaching_workloads`, `student_project_supervisions`, `thesis_supervisions`, `academic_work_items`, `administrative_work_items`, `service_work_items`, `extra_score_items`)\n- [x] จัดทำสคริปต์เตรียมและรัน Migration (`scripts/prepare-dashboard-migration.py`, `backend/migrations/001_dashboard_fields.sql`, `002_remove_course_name.sql`)\n- [x] รองรับคอลัมน์ `workload_subtype`, `contribution_percent`, `evidence_url`, `attachment_names`, `score_status` และ `score` แบบ `numeric`\n- [x] ทดสอบ Round-trip ด้วย TEMP tables ใน `tests/test_dashboard_database.py`\n\n### Acceptance Criteria\n- ฐานข้อมูลเก็บภาระงานได้ครบทั้ง 5 หมวดโดยแยกตาม `academic_year` และ `semester`\n- Migration ไม่ทำลายข้อมูลที่มีอยู่เดิมและสามารถรันซ้ำได้อย่างปลอดภัย (`IF NOT EXISTS`)"
+    },
+    {
+      "number": 12,
+      "title": "Issue 6: Develop Repository Query & Filtering APIs",
+      "milestone": "V2 - Faculty Output Repository",
+      "labels": ["v2", "backend", "api"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนา APIs สำหรับสืบค้นและคัดกรองรายการผลงานและภาระงานตามหมวดหมู่ ปีการศึกษา และอาจารย์รายบุคคล\n\n### Tasks\n- [x] พัฒนา `GET /api/workloads/by-category` รองรับหมวด `TEACHING`, `ADVISING`, `RESEARCH`/`ACADEMIC`, `ADMINISTRATIVE`, `SERVICE`\n- [x] กรองเฉพาะรายการที่เลือก (`is_selected IS TRUE`) และผ่านการอนุมัติ (`APPROVED`) สำหรับหน้าสาธารณะ\n- [x] จัดเรียงข้อมูลตาม `academic_year DESC`, `semester DESC` เพื่อรองรับหลายปีการศึกษา\n\n### Acceptance Criteria\n- API ส่งคืนข้อมูลภาระงานครบทุกหมวดตามเงื่อนไขที่กำหนด\n- รองรับทั้งข้อมูลจากตารางภาระงานและตารางผลงานตีพิมพ์ (`publications`)"
+    },
+    {
+      "number": 13,
+      "title": "Issue 7: Build Repository Directory & Advanced Search UI",
+      "milestone": "V2 - Faculty Output Repository",
+      "labels": ["v2", "frontend"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนาส่วนแสดงผลและระบบค้นหา/กรองภาระงานแยกตามหมวดหมู่และปีการศึกษาในหน้าโปรไฟล์อาจารย์ (`public/teacher.html`, `public/js/teacherScript.js`)\n\n### Tasks\n- [x] สร้าง Sub-navigation Tabs แยก 5 หมวด: งานสอน, การดูแลนักศึกษา, งานวิจัย/วิชาการ, งานบริหาร, งานบริการและผลงานอื่น\n- [x] พัฒนาช่องค้นหาคำสำคัญ (รหัสวิชา, ชื่องาน, บทบาท) และตัวกรอง Dropdown ตามปีการศึกษา/ประเภทงาน\n- [x] แสดงการ์ดรายการภาระงานพร้อมสถานะว่างเมื่อไม่มีข้อมูล\n\n### Acceptance Criteria\n- สลับแท็บหมวดหมู่ ค้นหาข้อความ และเลือกกรองปีการศึกษาได้ถูกต้องทันที"
+    },
+    {
+      "number": 14,
+      "title": "Issue 8: Build Workload Details & Supporting Evidence UI",
+      "milestone": "V2 - Faculty Output Repository",
+      "labels": ["v2", "frontend"],
+      "state": "closed",
+      "body": "### รายละเอียด\nแสดงรายละเอียดเชิงลึกของแต่ละรายการภาระงาน (รหัสวิชา, หน่วยกิต, ชั่วโมงสอน, บทบาท, หน่วยงาน, นักศึกษาที่ดูแล) พร้อมลิงก์หลักฐานประกอบ\n\n### Tasks\n- [x] แสดงรายละเอียดเฉพาะของแต่ละหมวดภาระงานใน UI การ์ดและหน้าจัดการ\n- [x] แสดงลิงก์หลักฐาน (`evidence_url` / `official_url`) และรายชื่อไฟล์แนบอ้างอิงอย่างปลอดภัย\n- [x] ตรวจสอบ URL ให้รองรับเฉพาะ `http://` และ `https://` เพื่อความปลอดภัย\n\n### Acceptance Criteria\n- แสดงข้อมูลประกอบและหลักฐานของแต่ละรายการครบถ้วน และเปิดลิงก์ภายนอกได้อย่างปลอดภัย"
+    }
+  ],
+  "create_issues": [
+    {
+      "title": "Define Project and V3 Direction",
+      "milestone": "V3 - Secure Faculty Workspace",
+      "labels": ["v3", "planning", "security"],
+      "state": "closed",
+      "body": "### Primary User\n- อาจารย์ประจำสาขาวิชา (กรอก/แก้ไขภาระงานและโปรไฟล์ของตนเอง)\n- เจ้าหน้าที่สาขาวิชา / ผู้ตรวจสอบ (ตรวจสอบ อนุมัติ หรือส่งกลับแก้ไข)\n- ผู้บริหาร / ผู้ดูแลระบบ\n\n### Problem\n- ใน V1–V2 ยังไม่มีระบบยืนยันตัวตนและกำหนดสิทธิ์ตามบทบาท ทำให้ไม่สามารถแยกพื้นที่ทำงานส่วนตัวของอาจารย์แต่ละคน หรือป้องกันการแก้ไขข้อมูลข้ามบัญชีได้\n- ยังไม่มี Workflow สำหรับให้เจ้าหน้าที่ตรวจสอบและรับรองความถูกต้องของชุดภาระงาน\n\n### Current Situation\n- ข้อมูลถูกจัดเก็บใน Repository แล้ว แต่ยังขาด Authentication, RBAC และ Self-service Workspace สำหรับอาจารย์\n\n### Desired Outcome\n- มีระบบ Login ที่ปลอดภัย แยกสิทธิ์ชัดเจนตามบทบาท อาจารย์สามารถกรอกและคำนวณคะแนนภาระงานของตนเองได้ทันที และเจ้าหน้าที่สามารถรับรองหรือส่งกลับแก้ไขแบบฟอร์มได้\n\n### Project Vision\n- เปลี่ยนระบบจากคลังอ่านข้อมูลให้เป็น Workspace ที่ปลอดภัย (Secure Workspace) ที่ข้อมูลทุกชิ้นมีเจ้าของ ตรวจสอบสิทธิ์ได้ และคำนวณคะแนนตามกติกาของมหาวิทยาลัยอย่างโปร่งใส\n\n### V3 Direction (FR3, FR4, FR5, FR6)\n- **Authentication & RBAC:** ยืนยันตัวตนด้วย JWT + bcrypt และจำกัดสิทธิ์ตามบทบาท (`teacher`, `officer`, `reviewer`, `manager`, `admin`)\n- **Self-Service Teacher Dashboard:** อาจารย์แก้ไขโปรไฟล์และเพิ่ม/แก้ไข/ลบภาระงาน 40 ประเภทย่อย 116 บทบาท พร้อมดูคะแนนคำนวณสด\n- **Server-Side Scoring & Validation:** คำนวณคะแนนฝั่งเซิร์ฟเวอร์ตาม `workload_rules.json` โดยไม่เชื่อค่าคะแนนจาก Client\n- **Verification Workflow:** จัดการสถานะ `DRAFT` / `PENDING` / `APPROVED` / `REJECTED` พร้อมล็อกการแก้ไขหลังอนุมัติ\n\n### Assumptions\n- เกณฑ์คะแนนภาระงานแต่ละประเภทย่อยและบทบาทอ้างอิงจากเอกสารเกณฑ์ภาระงานทางการของมหาวิทยาลัย\n\n### To Validate\n- บทบาทใดบ้างที่มีสิทธิ์อนุมัติ/ส่งกลับแก้ไขเทียบกับสิทธิ์ดูภาพรวมอย่างเดียว (`manager` vs `officer`/`reviewer`)"
+    },
+    {
+      "title": "Define V3 System Boundary",
+      "milestone": "V3 - Secure Faculty Workspace",
+      "labels": ["v3", "architecture", "security"],
+      "state": "closed",
+      "body": "### Goal\n- นิยามขอบเขตของ **V3 – Secure Faculty Workspace** ครอบคลุม Authentication, RBAC, Self-service Workload CRUD และ Verification Workflow\n\n### V3 Context\n- พื้นที่ทำงานแบบมีสิทธิ์กำกับ (Authenticated Workspace) ที่อาจารย์จัดการข้อมูลของตนเองได้ และผู้ตรวจสอบสามารถรับรองหรือส่งกลับแก้ไขชุดภาระงาน\n\n### Inside the System\n- ระบบ Login (`POST /api/login`) ด้วย `bcrypt` และ `JWT Bearer Token`\n- ตัวกรองสิทธิ์ระดับ Endpoint (`get_current_user`, `require_roles`)\n- Self-service Profile API (`GET/PUT /api/profile/me`) พร้อม Field Allowlist\n- Workload CRUD API (`GET/POST/PUT/DELETE /api/workloads`) พร้อม Server-side Validation & Scoring (`workload_records.py`)\n- Submission Approval API (`PATCH /api/workloads/submissions/{id}/status`)\n- หน้าเว็บ `login.html` และ `teacher-dashboard.html`\n\n### Outside the System\n- ระบบ Single Sign-On (TU SSO) ภายนอก (ปัจจุบันใช้บัญชีในตาราง `professors`)\n- การอัปโหลดไฟล์ Binary จริงไปยัง Object Storage (ปัจจุบันเก็บเป็นลิงก์ `evidence_url` และชื่อไฟล์อ้างอิง `attachment_names`)\n- การสรุปคะแนนรวมทั้งสาขาวิชาและส่งออก CSV (ดำเนินการใน V4)\n\n### External Actors\n- อาจารย์ (จัดการโปรไฟล์และภาระงานตนเอง)\n- เจ้าหน้าที่ / ผู้ตรวจสอบ (ตรวจรับรองหรือส่งกลับแก้ไข)\n- ผู้บริหาร (ดูรายงานระดับสาขาใน V4 แต่ไม่มีสิทธิ์แก้ไขผลอนุมัติ)\n\n### External Systems / Data Sources\n- ลิงก์เอกสารหลักฐานภายนอก (Google Drive, OneDrive, DOI)\n\n### Boundary Flows\n- **User → System:** อีเมล/รหัสผ่าน, ข้อมูลโปรไฟล์, รายการภาระงานพร้อมหลักฐาน, คำสั่งเปลี่ยนสถานะ (`APPROVED`/`REJECTED`)\n- **System → User:** JWT Token, ข้อมูลภาระงานที่เป็นเจ้าของเท่านั้น, ผลคะแนนที่คำนวณจาก Server, สถานะการอนุมัติ\n\n### Data Ownership / Source of Truth\n- เจ้าของข้อมูลภาระงานถูกกำหนดจาก `JWT sub` (`professors.id`) เสมอ ห้ามรับ `professor_id` จาก Client Payload\n- คะแนนคำนวณฝั่ง Backend (`workload_records.py`) เป็นค่าอ้างอิงหลักในฐานข้อมูล\n\n### Assumptions / To Validate\n- ต้องป้องกัน Race Condition ระหว่างการแก้ไขและเปลี่ยนสถานะชุดภาระงาน\n\n### Grill Questions / Challenges\n- หากมีหลาย Role Alias (เช่น `staff`, `data_owner`, `executive`) จะ Map สิทธิ์อย่างไรไม่ให้สับสน?\n- จะป้องกันไม่ให้อาจารย์แก้คะแนนหรือย้ายรายการข้ามภาคเรียนแล้วทิ้งข้อมูลขยะไว้ได้อย่างไร?\n\n### Decisions After Grill\n- ใช้ `ROLE_ALIASES` ใน `auth.py` แปลงบทบาทให้เป็นมาตรฐานเดียวกัน (`teacher`, `officer`, `reviewer`, `manager`, `admin`)\n- ล็อกแถวข้อมูลด้วย `FOR UPDATE` ใน PostgreSQL และคำนวณคะแนนใหม่ฝั่ง Server ทุกครั้งที่บันทึก"
+    },
+    {
+      "title": "Issue 9: Implement Authentication & Role-Based Access Control (RBAC)",
+      "milestone": "V3 - Secure Faculty Workspace",
+      "labels": ["v3", "backend", "security"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนาระบบเข้าสู่ระบบด้วย Email/Password, การออก JWT Token และ Middleware ตรวจสอบสิทธิ์ตามบทบาท (`backend/app/routers/auth.py`, `public/login.html`, `public/js/login.js`, `public/js/main.js`)\n\n### Tasks\n- [x] พัฒนา `POST /api/login` ตรวจสอบรหัสผ่านด้วย `bcrypt` และสร้าง JWT ด้วย `PyJWT`\n- [x] สร้าง `ROLE_ALIASES` และ `normalize_role` รองรับบทบาท `teacher`, `officer`, `reviewer`, `manager`, `admin`\n- [x] พัฒนา Dependency `get_current_user` และ `require_roles`\n- [x] พัฒนาหน้า `login.html` และ Navbar แสดงเมนูตามบทบาทใน `main.js`\n\n### Acceptance Criteria\n- ผู้ใช้ที่ไม่ส่ง Token จะได้ HTTP `401 Unauthorized` จาก Endpoint ที่ป้องกันไว้\n- ผู้ใช้ที่มี Role ไม่ตรงสิทธิ์ (เช่น `teacher` เรียก Endpoint ของเจ้าหน้าที่) จะได้ HTTP `403 Forbidden`"
+    },
+    {
+      "title": "Issue 10: Build Teacher Profile & Workload Management APIs",
+      "milestone": "V3 - Secure Faculty Workspace",
+      "labels": ["v3", "backend", "api", "security"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนา Authenticated APIs สำหรับให้คณาจารย์จัดการข้อมูลส่วนตัวและภาระงานของตนเองอย่างปลอดภัย พร้อมการตรวจสอบข้อมูลและคำนวณคะแนนฝั่งเซิร์ฟเวอร์ (`dashboard_profile.py`, `dashboard_workloads.py`, `workload_records.py`)\n\n### Tasks\n- [x] พัฒนา `GET /api/profile/me` และ `PUT /api/profile/me` โดยจำกัด Field Allowlist (ห้ามแก้ไข `id`, `role`, `password_hash`, `faculty`, `department`)\n- [x] พัฒนา `GET / POST / PUT / DELETE /api/workloads` โดยผูกความเป็นเจ้าของกับ `user['id']` จาก JWT\n- [x] พัฒนากฎและสูตรคำนวณคะแนน 40 ประเภทย่อย / 116 บทบาท (`workload_rules.json`, `workload_records.py`)\n- [x] ใช้ Transaction + `FOR UPDATE` และคำนวณ `total_score` ใหม่เมื่อเพิ่ม/แก้ไข/ลบ หรือย้ายภาคเรียน\n\n### Acceptance Criteria\n- อาจารย์ไม่สามารถอ่าน แก้ไข หรือลบภาระงานของผู้อื่นได้ (`404` / Ownership Check)\n- คะแนนที่ Client ส่งมาจะถูกเพิกเฉย และใช้ผลคำนวณจาก Server เสมอ\n- รายการที่รอประเมินมี `score = NULL` และ `score_status = 'pending'` ไม่ใช่ `0`"
+    },
+    {
+      "title": "Issue 11: Build Teacher Dashboard & Self-Service Workload UI",
+      "milestone": "V3 - Secure Faculty Workspace",
+      "labels": ["v3", "frontend", "dashboard"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนาหน้า Dashboard ส่วนตัวของอาจารย์ (`public/teacher-dashboard.html`, `teacher-dashboard.js`, `teacher-workload.js`, `workload-scoring.js`) สำหรับแก้ไขข้อมูลประวัติและจัดการภาระงาน\n\n### Tasks\n- [x] ฟอร์มแก้ไขข้อมูลส่วนตัว (ข้อมูลทั่วไป, ข้อมูลวิชาการ, ช่องทางการติดต่อ)\n- [x] ฟอร์มกรอกภาระงานแบบ Dynamic ตามหมวดหมู่ ประเภทหลัก ประเภทย่อย และบทบาท\n- [x] ช่องแสดงคะแนนคำนวณสด (`live-score`) แบบอ่านอย่างเดียวตรงกับสูตรฝั่ง Server\n- [x] แสดงรายการภาระงานของตนเอง พร้อมตัวกรองหมวดหมู่ ปุ่มแก้ไข และปุ่มลบ\n\n### Acceptance Criteria\n- ฟอร์มแสดงเฉพาะช่องกรอกที่เกี่ยวข้องกับบทบาทที่เลือก (เช่น จำนวนนักศึกษาเฉพาะวิชาบรรยาย/ผู้ประสานงาน)\n- กฎการให้คะแนนหน้าบ้านและหลังบ้านตรงกัน 100% (`export-workload-rules.cjs --check`)"
+    },
+    {
+      "title": "Issue 12: Implement Submission Verification & Approval Workflow",
+      "milestone": "V3 - Secure Faculty Workspace",
+      "labels": ["v3", "backend", "security"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนากระบวนการตรวจสอบ รับรอง และส่งกลับแก้ไขชุดภาระงาน (`workload_submissions`) พร้อมล็อกสิทธิ์การแก้ไขเมื่ออนุมัติแล้ว\n\n### Tasks\n- [x] พัฒนา `PATCH /api/workloads/submissions/{submission_id}/status` รองรับสถานะ `APPROVED` และ `REJECTED`\n- [x] จำกัดสิทธิ์เฉพาะ `officer`, `reviewer`, `admin` (ห้าม `teacher` หรือ `manager` เปลี่ยนสถานะ)\n- [x] บังคับใช้ `check_editable()` ป้องกันอาจารย์แก้ไข/ลบรายการในชุดภาระงานที่ `APPROVED` แล้ว (`409 Conflict`)\n- [x] เพิ่ม Unit Test ตรวจสอบสิทธิ์และสถานะใน `tests/test_dashboard_api.py`\n\n### Acceptance Criteria\n- เจ้าหน้าที่/ผู้ตรวจสอบสามารถอนุมัติหรือส่งกลับแก้ไขได้ และสถานะเปลี่ยนทันที\n- เมื่อชุดภาระงานถูก `APPROVED` อาจารย์จะไม่สามารถแก้ไขข้อมูลได้จนกว่าจะถูกส่งกลับ"
+    },
+    {
+      "title": "Define Project and V4 Direction",
+      "milestone": "V4 - Department Reporting & Aggregation",
+      "labels": ["v4", "planning", "dashboard"],
+      "state": "closed",
+      "body": "### Primary User\n- เจ้าหน้าที่สาขาวิชา (รวบรวม ตรวจสอบความครบถ้วน และออกรายงานประจำปี)\n- ผู้บริหารสาขาวิชา (ดูภาพรวม เปรียบเทียบ และติดตามเกณฑ์ผ่านขั้นต่ำ 650 คะแนน)\n- อาจารย์ (ตรวจสอบรายการและยอดสรุปของตนเองข้ามหลายภาค/ปีการศึกษา)\n\n### Problem\n- แม้จะมีข้อมูลภาระงานของอาจารย์รายบุคคลในระบบแล้ว แต่สาขาวิชาต้องรวบรวมคะแนนแยก 5 หมวด ตรวจสอบหน่วยกิตสอนขั้นต่ำ และจัดทำสรุปผลการประเมินประจำปีของอาจารย์ทั้งสาขา\n- การเปิดดูหรือส่งออกรายงานด้วยมือยังมีโอกาสตกหล่นรายการภาระงานบางหมวดหรือสัดส่วนคะแนน\n\n### Current Situation\n- V3 รองรับการกรอกและตรวจสอบรายบุคคลแล้ว แต่ยังขาดหน้ารวมระดับสาขา (Department Aggregation), Modal ตรวจสอบรายละเอียดครบทุกหมวด และการส่งออกไฟล์ CSV ที่เปิดใน Excel ได้สมบูรณ์\n\n### Desired Outcome\n- เจ้าหน้าที่และผู้บริหารสามารถดูภาพรวมภาระงานอาจารย์ทั้งสาขา กรองตามปี/ภาค/สถานะ ตรวจสอบรายละเอียดทุกรายการ และส่งออกรายงาน CSV (ทั้งรายบุคคลและภาพรวมสาขา) ได้ถูกต้องครบถ้วน\n\n### Project Vision\n- ทำให้ระบบรองรับการตัดสินใจระดับสาขาวิชา (Department Reporting & Decision Support) และลดเวลาการจัดทำ Workload Sheet ประจำปี\n\n### V4 Direction (FR7, FR8, FR9)\n- **Department Aggregation API:** สรุปคะแนน 5 หมวดและหน่วยกิตสอนรวมต่ออาจารย์และรอบการศึกษา\n- **Officer Dashboard & Multi-Filter:** แสดง KPIs, ตารางสรุปคะแนนรายบุคคล, ตัวกรองปี/ภาค/โครงการ/สถานะ และการค้นหา\n- **Detailed Inspection Modal:** แสดงรายละเอียดจริงครบทั้ง 5 หมวดไม่ตกหล่น พร้อมปุ่มอนุมัติ/ส่งกลับแก้ไข\n- **CSV Report Export:** ส่งออกไฟล์ `ภาระงานอาจารย์.csv` รายบุคคลและรายงานสรุปทั้งสาขา (UTF-8 BOM)\n\n### Assumptions\n- เกณฑ์ขั้นต่ำในการเลื่อนเงินเดือนคือ 650 คะแนน และเพดานแต่ละหมวดคือ 900 / 900 / 400 / 300 / 100 (รวมสูงสุด 2,000 คะแนน)\n\n### To Validate\n- ทดสอบกับ Test Scenarios TC1 (อาจารย์ตรวจหลายปีการศึกษา) และ TC2 (เจ้าหน้าที่สรุปภาพรวมสาขา) ร่วมกับผู้ใช้จริง (อ.ศาตนาฎ, อ.ประภาพร, พี่จูน, พี่พัช)"
+    },
+    {
+      "title": "Define V4 System Boundary",
+      "milestone": "V4 - Department Reporting & Aggregation",
+      "labels": ["v4", "architecture", "dashboard"],
+      "state": "closed",
+      "body": "### Goal\n- นิยามขอบเขตของ **V4 – Department Reporting & Aggregation** สำหรับการรวมผล ตรวจสอบ และส่งออกรายงานระดับสาขาวิชา\n\n### V4 Context\n- ศูนย์กลางติดตามและสรุปคะแนนภาระงานทั้ง 5 หมวดของคณาจารย์ทั้งสาขาวิชา พร้อมเจาะดูรายละเอียดรายคนและส่งออก CSV\n\n### Inside the System\n- Aggregation Endpoint (`GET /api/workloads/officer/dashboard`) รวมคะแนน `m1..m5` และ `credits`\n- Detail Inspection Endpoint (`GET /api/workloads/officer/inspect/{professor_id}`) ดึงรายการสอน โครงงาน วิทยานิพนธ์ ผลงานวิชาการ งานบริหาร งานบริการ คะแนนพิเศษ และ `professor_publications`\n- Officer Dashboard UI (`public/dashboard.html`, `public/js/dashboard.js`)\n- ฟังก์ชันส่งออก CSV ฝั่ง Client (`exportCSV()`, `exportTeacherCSV()`)\n\n### Outside the System\n- การสร้าง Pipeline Automation / CI-CD (ดำเนินการใน V5)\n- การทำ Benchmark/Optimize Query ข้ามหลายปีในระดับสเกลใหญ่ (ดำเนินการใน V6)\n- การเชื่อม API ตรงไปยังระบบ HR/เงินเดือนกลางของมหาวิทยาลัย (รองรับผ่าน CSV Export ตามขอบเขตหมายเหตุ FR9/FR10)\n\n### External Actors\n- เจ้าหน้าที่สาขาวิชา / ผู้ตรวจสอบ (ตรวจรายละเอียด อนุมัติ ส่งกลับ และส่งออกรายงาน)\n- ผู้บริหาร (`manager` ดูสรุปภาพรวม Dashboard แต่ไม่แก้ไขสถานะ)\n\n### External Systems / Data Sources\n- โปรแกรม Microsoft Excel / Spreadsheet ภายนอกที่เปิดอ่านไฟล์ CSV รายงานภาระงาน\n\n### Boundary Flows\n- **User → System:** ตัวกรองปีการศึกษา/ภาคเรียน สถานะ คำค้นหา, คำขอ Inspect รายบุคคล, คำสั่ง Export CSV\n- **System → User:** KPIs ระดับสาขา, ตารางสรุปคะแนน 5 หมวด, รายละเอียดรายการภาระงานทั้งหมดใน Modal, ไฟล์ `.csv` (UTF-8 BOM)\n\n### Data Ownership / Source of Truth\n- ยอดคะแนนและหน่วยกิตคำนวณจากรายการที่ `is_selected IS TRUE` ในตารางภาระงานและ `professor_publications`\n\n### Assumptions / To Validate\n- ต้องมั่นใจว่าพารามิเตอร์ `submission_id`, `academic_year`, `semester` ตรงกันระหว่างตารางหลักและ Modal เพื่อไม่ให้ดึงรายละเอียดมาไม่ครบ\n\n### Grill Questions / Challenges\n- เหตุใดหน้า Inspect Modal อาจแสดงผล Placeholder แทนรายการจริง หรือหมวด 5/ผลงานวิชาการดึงมาไม่ครบ?\n- ต้องจัดรูปแบบไฟล์ CSV อย่างไรให้เปิดภาษาไทยใน Excel ได้โดยไม่เพี้ยน?\n\n### Decisions After Grill\n- ส่ง `submission_id` พร้อม `academic_year` และ `semester` ของแถวนั้นไปที่ Inspect API และเพิ่ม Fallback ค้นหาชุดล่าสุด\n- เพิ่ม `extra_score_items` ใน `list_workloads` และดึง `academic_work_items` ร่วมกับ `publications`\n- ใช้ UTF-8 with BOM (`\\uFEFF`) และ Escaping เครื่องหมายคำพูดในไฟล์ CSV"
+    },
+    {
+      "title": "Issue 13: Develop Department Aggregation & Officer Inspection APIs",
+      "milestone": "V4 - Department Reporting & Aggregation",
+      "labels": ["v4", "backend", "api"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนา Backend APIs สำหรับสรุปคะแนนภาระงานอาจารย์ทั้งสาขาวิชาและดึงรายละเอียดภาระงานรายบุคคลครบทุกหมวด (`backend/app/routers/workloads.py`)\n\n### Tasks\n- [x] พัฒนา `GET /api/workloads/officer/dashboard` สรุปคะแนน `m1_actual/calc` ถึง `m5_actual/calc` และ `credits` (รวม `teaching_workloads` และ `thesis_supervisions`)\n- [x] รองรับตัวกรอง `search`, `academic_year`, `semester`\n- [x] พัฒนา `GET /api/workloads/officer/inspect/{professor_id}` รองรับ `submission_id` และดึงข้อมูลครบทั้ง 5 หมวดรวมถึง `professor_publications`\n- [x] เพิ่มการดึง `extra_score_items` ใน `dashboard_workloads.py` เพื่อไม่ให้หมวด 5 ตกหล่น\n\n### Acceptance Criteria\n- คะแนนรวมทั้ง 5 หมวดใน Dashboard ตรงกับผลรวมของรายการย่อยใน Modal\n- Inspect API ดึงรายการภาระงานจริงออกมาครบทุกหมวดโดยไม่ตกหล่น"
+    },
+    {
+      "title": "Issue 14: Build Officer Dashboard, Multi-Filter & Inspection Modal UI",
+      "milestone": "V4 - Department Reporting & Aggregation",
+      "labels": ["v4", "frontend", "dashboard"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนาหน้า Dashboard เจ้าหน้าที่ (`public/dashboard.html`, `public/js/dashboard.js`) สำหรับติดตามคะแนนภาระงานรายบุคคลและตรวจสอบรายละเอียดใน Modal\n\n### Tasks\n- [x] แสดง KPI Cards: จำนวนอาจารย์, อัตราผ่านเกณฑ์ (≥ 650), คะแนนเฉลี่ย, รายการรอตรวจสอบ\n- [x] พัฒนาตารางคะแนน 5 หมวดพร้อมตัวกรองปีการศึกษา/ภาค โครงการ สถานะ และช่องค้นหา\n- [x] พัฒนา Inspection Modal แสดง Executive Summary 5 หมวดและรายการละเอียดรายหมวดพร้อมปุ่มอนุมัติ/ส่งกลับ\n- [x] ส่ง `submission_id` และปี/ภาคจริงของแถวอาจารย์เมื่อเปิด Modal\n\n### Acceptance Criteria\n- เปิดตรวจสอบอาจารย์แต่ละคนแล้วเห็นรายละเอียดวิชาสอน งานวิจัย งานบริหาร บริการ และคะแนนพิเศษครบถ้วน\n- กดอนุมัติหรือส่งกลับแก้ไขแล้วตารางและ KPI อัปเดตอัตโนมัติ"
+    },
+    {
+      "title": "Issue 15: Implement Workload Sheet & CSV Report Export (Individual & Department)",
+      "milestone": "V4 - Department Reporting & Aggregation",
+      "labels": ["v4", "frontend", "export"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนาฟังก์ชันส่งออกรายงานภาระงานอาจารย์เป็นไฟล์ CSV (`exportTeacherCSV()` และ `exportCSV()` ใน `public/js/dashboard.js`) เพื่อสนับสนุนการจัดทำร่าง Workload Sheet และรายงานประจำปี\n\n### Tasks\n- [x] เพิ่มปุ่ม `ดาวน์โหลดภาระงาน (CSV)` ในหน้า Inspection Modal ของอาจารย์รายบุคคล\n- [x] เชื่อมต่อปุ่ม `ส่งออกรายงาน (CSV)` บนหน้าหลักเพื่อดาวน์โหลดตารางสรุปทั้งสาขา\n- [x] ใส่ UTF-8 BOM (`\\uFEFF`) และจัดรูปแบบข้อมูลส่วนหัว + Executive Summary 5 หมวด + รายละเอียดทุกรายการ\n\n### Acceptance Criteria\n- สามารถดาวน์โหลดไฟล์ `ภาระงาน_<ชื่ออาจารย์>_<ภาค>_<ปี>.csv` และไฟล์สรุปทั้งสาขาได้จริง\n- เปิดไฟล์ใน Microsoft Excel แล้วภาษาไทยแสดงผลถูกต้อง ไม่เพี้ยน"
+    },
+    {
+      "title": "Issue 16: Validate V4 Reporting Against Test Scenarios (TC1 & TC2)",
+      "milestone": "V4 - Department Reporting & Aggregation",
+      "labels": ["v4", "testing"],
+      "state": "open",
+      "body": "### รายละเอียด\nทดสอบระบบ V4 ทั้งแบบอัตโนมัติและตาม Test Scenarios (TC1 และ TC2) ในเอกสารโจทย์ร่วมกับผู้ใช้งานจริง\n\n### Tasks\n- [x] รัน Offline API & Permission Tests (`tests/test_dashboard_api.py` — 14 เคส)\n- [x] รันสูตรคำนวณคะแนน 40 ประเภทย่อย / 116 บทบาท (`tests/workload-scoring.cjs`)\n- [ ] ทดสอบ TC1 (อาจารย์): ค้นหาผลงานและภาระงานของตนเองข้ามหลายปีการศึกษาเพื่อตรวจความครบถ้วน\n- [ ] ทดสอบ TC2 (เจ้าหน้าที่): รวบรวมสรุปผลงานและภาระงานอาจารย์ทุกคนแยกตามประเภทงานและปีการศึกษา (ร่วมกับ อ.ศาตนาฎ, อ.ประภาพร, พี่จูน, พี่พัช)\n\n### Acceptance Criteria\n- ผลการทดสอบ TC1 และ TC2 ยืนยันว่ารายการและยอดสรุปคะแนนครบถ้วนถูกต้องตรงตามการใช้งานจริง"
+    },
+    {
+      "title": "Define Project and V5 Direction",
+      "milestone": "V5 - Automation",
+      "labels": ["v5", "planning", "devops"],
+      "state": "closed",
+      "body": "### Primary User\n- ทีมพัฒนาซอฟต์แวร์ (Developer) และผู้ดูแลระบบ / DevOps\n\n### Problem\n- การทดสอบและการอัปเดตโค้ดขึ้นเครื่องเซิร์ฟเวอร์ (EC2) ด้วยมือมีความเสี่ยงเกิด Human Error, ลืมรัน Test, หรือตั้งค่า Environment ไม่ตรงกัน\n\n### Current Situation\n- ระบบมี Backend, Frontend และ Migration Scripts แล้ว แต่ต้องอาศัยการตรวจสอบและ Deploy ให้เป็นอัตโนมัติและทำซ้ำได้\n\n### Desired Outcome\n- มีระบบ Automation ทั้ง CI (ทดสอบอัตโนมัติทุกครั้งที่ Push/PR) และ CD (Deploy ขึ้น EC2 อัตโนมัติเฉพาะเวอร์ชันที่ผ่านการทดสอบ) พร้อมสคริปต์จัดการ Schema อย่างปลอดภัย\n\n### Project Vision\n- ลด Manual Configuration และสร้างมาตรฐานการส่งมอบซอฟต์แวร์ที่เชื่อถือได้ (Repeatable & Safe Deployment)\n\n### V5 Direction (Automation / IaC)\n- **Continuous Integration:** GitHub Actions ทดสอบ Python syntax, API tests, JS scoring tests และ rule catalog consistency\n- **Safe Pull-Based CD:** Systemd timer + Python deployer บน EC2 ตรวจสอบสถานะ CI ก่อนดึงโค้ดใหม่และมี Rollback อัตโนมัติ\n- **Schema & Rule Automation:** สคริปต์สร้าง/ตรวจสอบ Migration SQL และซิงก์กฎคะแนน JSON อัตโนมัติ\n\n### Assumptions\n- Repository เป็น Public จึงสามารถใช้ EC2 ตรวจสอบสถานะ GitHub Actions ผ่าน HTTPS โดยไม่ต้องเก็บ AWS Keys บน GitHub\n\n### To Validate\n- ทดสอบกรณี Deploy ล้มเหลวหรือ Health Check ไม่ผ่าน ว่าระบบ Rollback กลับสู่ Commit เดิมได้จริง"
+    },
+    {
+      "title": "Define V5 System Boundary",
+      "milestone": "V5 - Automation",
+      "labels": ["v5", "architecture", "devops"],
+      "state": "closed",
+      "body": "### Goal\n- นิยามขอบเขตของ **V5 – Automation** สำหรับ CI/CD Pipeline, Automated EC2 Deployment และ Database Migration Automation\n\n### V5 Context\n- โครงสร้างพื้นฐานการทดสอบและการปรับใช้ซอฟต์แวร์อัตโนมัติ เพื่อลดความคลาดเคลื่อนจากการตั้งค่าด้วยมือ\n\n### Inside the System\n- GitHub Actions Workflow (`.github/workflows/ci.yml`)\n- Pull-Based Deployer (`scripts/deploy_from_github.py`) และ Systemd Unit Files (`deploy/systemd/frws-deploy.service`, `frws-deploy.timer`)\n- สคริปต์จัดการ Migration & Rule Catalog (`prepare-dashboard-migration.py`, `apply-dashboard-migration.py`, `export-workload-rules.cjs`)\n- คู่มือการติดตั้ง (`docs/deployment-setup.md`)\n\n### Outside the System\n- การตั้งค่า `.env` ความลับของฐานข้อมูลบน Production EC2 (คงแยกอยู่นอก Git เพื่อความปลอดภัย)\n- การปรับปรุง Performance Benchmark และ Cost Analysis (ดำเนินการใน V6)\n\n### External Actors\n- นักพัฒนา (Push โค้ดเข้า `main` / เปิด Pull Request)\n- ผู้ดูแลระบบ (ติดตั้ง Poller ผ่าน AWS SSM และตรวจสอบ Systemd Journal Logs)\n\n### External Systems / Data Sources\n- GitHub Actions Runners และ GitHub REST API\n- AWS EC2 + Systemd (`fastapi.service`)\n\n### Boundary Flows\n- **Developer → GitHub:** Push / PR โค้ดใหม่\n- **GitHub Actions → Repo Status:** รัน Test Suite และรายงานสถานะ Check Run\n- **EC2 Poller → GitHub API:** ตรวจสอบ SHA ล่าสุดของ `main` และสถานะ CI ผ่าน Outbound HTTPS\n- **EC2 Poller → Local Service:** อัปเดตไฟล์ ติดตั้ง Dependencies รีสตาร์ท `fastapi.service` และตรวจ `/api/health`\n\n### Data Ownership / Source of Truth\n- Branch `main` บน GitHub ที่ผ่าน Check `Python and JavaScript tests` เป็นแหล่งอ้างอิงเดียวของการ Deploy\n\n### Assumptions / To Validate\n- ต้องไม่เขียนทับ `.env` หรือ `venv` บนเครื่อง Production ระหว่างการ Deploy\n\n### Grill Questions / Challenges\n- ทำไมจึงเลือก Pull-based Deployment บน EC2 แทนการให้ GitHub Actions SSH เข้ามา Push ตรง?\n\n### Decisions After Grill\n- Pull-based Deployment ทำให้ไม่ต้องเปิด Inbound SSH, ไม่ต้องสร้าง AWS OIDC หรือเก็บ AWS Access Key ใน GitHub และสามารถตรวจสอบ Clean Working Tree + Rollback อัตโนมัติได้ในเครื่อง"
+    },
+    {
+      "title": "Issue 17: Configure Continuous Integration (CI) Pipeline with GitHub Actions",
+      "milestone": "V5 - Automation",
+      "labels": ["v5", "ci-cd", "testing"],
+      "state": "closed",
+      "body": "### รายละเอียด\nสร้าง GitHub Actions Workflow (`.github/workflows/ci.yml`) เพื่อรันชุดทดสอบ Python และ JavaScript อัตโนมัติทุกครั้งที่มีการ Push หรือ Pull Request เข้า `main`\n\n### Tasks\n- [x] ตั้งค่า Python 3.12 และ Node.js 22 พร้อม Pip dependency caching\n- [x] รัน `python -m compileall -q backend scripts tests` ตรวจ Syntax\n- [x] รัน `python tests/test_dashboard_api.py` ทดสอบ API และสิทธิ์แบบ Offline\n- [x] รัน `node tests/workload-scoring.cjs` และ `node scripts/export-workload-rules.cjs --check`\n\n### Acceptance Criteria\n- Workflow ทำงานอัตโนมัติเมื่อ Push/PR เข้า `main` และแสดงสถานะผ่านครบทุกขั้นตอน"
+    },
+    {
+      "title": "Issue 18: Implement Pull-Based Automated Deployment on AWS EC2",
+      "milestone": "V5 - Automation",
+      "labels": ["v5", "devops", "automation"],
+      "state": "closed",
+      "body": "### รายละเอียด\nพัฒนาระบบ Automated Deployment บน EC2 แบบ Pull-based (`scripts/deploy_from_github.py`, `deploy/systemd/frws-deploy.service`, `deploy/systemd/frws-deploy.timer`, `docs/deployment-setup.md`)\n\n### Tasks\n- [x] พัฒนาสคริปต์ตรวจสอบ Commit ล่าสุดบน `main` และรอให้ CI Check `Python and JavaScript tests` ผ่านก่อนจึงดึงโค้ด\n- [x] รองรับโหมด `--check-only` และตรวจสอบไม่ให้ทับ `.env` หรือ Dirty working tree\n- [x] รีสตาร์ท `fastapi.service` และตรวจสอบ `/api/health` พร้อม Rollback อัตโนมัติเมื่อเกิดข้อผิดพลาด\n- [x] สร้าง Systemd Service และ Timer ทำงานทุก 5 นาที พร้อมคู่มือติดตั้งผ่าน AWS SSM\n\n### Acceptance Criteria\n- EC2 สามารถอัปเดต Backend อัตโนมัติหลัง Push ที่ผ่าน CI โดยไม่ต้อง SSH เข้าไปสั่งด้วยมือ"
+    },
+    {
+      "title": "Issue 19: Automate Database Schema Verification, Migration & Rule Sync",
+      "milestone": "V5 - Automation",
+      "labels": ["v5", "database", "automation"],
+      "state": "closed",
+      "body": "### รายละเอียด\nจัดทำสคริปต์อัตโนมัติสำหรับตรวจสอบ Schema, สร้าง/รัน SQL Migration และซิงก์กฎการคำนวณคะแนนระหว่าง Frontend และ Backend\n\n### Tasks\n- [x] `scripts/inspect-dashboard-schema.py`: ตรวจสอบ Metadata โครงสร้างตารางแบบ Read-only\n- [x] `scripts/prepare-dashboard-migration.py`: สร้าง SQL Migration แบบอัตโนมัติจาก `MAPPINGS`\n- [x] `scripts/apply-dashboard-migration.py`: ตรวจสอบคอลัมน์ที่ขาดและ Apply Migration อย่างปลอดภัย\n- [x] `scripts/export-workload-rules.cjs`: ซิงก์และตรวจความตรงกันระหว่าง `workload-scoring.js` กับ `workload_rules.json`\n\n### Acceptance Criteria\n- สามารถตรวจสอบความพร้อมของฐานข้อมูลและรัน Migration ซ้ำได้โดยไม่กระทบข้อมูลเดิม"
+    },
+    {
+      "title": "Define Project and V6 Direction",
+      "milestone": "V6 - Performance & Cost",
+      "labels": ["v6", "planning", "performance"],
+      "state": "open",
+      "body": "### Primary User\n- เจ้าหน้าที่สาขาวิชา ผู้บริหาร (ใช้งาน Dashboard และการสรุปรายงาน) และสถาปนิก/ผู้ดูแลระบบ\n\n### Problem\n- เมื่อจำนวนอาจารย์ รายการภาระงาน และจำนวนปีการศึกษาเพิ่มมากขึ้น Query สรุปคะแนน 5 หมวดแบบ Subquery หลายชั้นและการดึงรายละเอียดข้ามหลายตารางอาจเกิด Bottleneck และมี Latency สูง\n- ยังไม่มีข้อมูลการวัดผล Before–After และการวิเคราะห์ต้นทุน Cloud อย่างเป็นระบบ\n\n### Current Situation\n- ระบบทำงานได้ถูกต้องครบถ้วนแล้วใน V1–V5 แต่ยังไม่ได้ทำ Profiling วัดผล Critical Path และยังไม่ได้สรุป Cost-Benefit Analysis ของ Cloud Architecture\n\n### Desired Outcome\n- มีผลวัดประสิทธิภาพ Critical Path ที่ชัดเจน (Before–After), ปรับปรุงคอขวดให้ตอบสนองรวดเร็วขึ้น และมีรายงานการวิเคราะห์ต้นทุน Cloud พร้อม Trade-offs\n\n### Project Vision\n- ยกระดับระบบให้ทำงานรวดเร็ว (High Performance) และคุ้มค่าด้านงบประมาณ (Cost-Efficient) สำหรับการใช้งานระยะยาวของสาขาวิชา\n\n### V6 Direction (Performance & Cost)\n- **Critical Path Selection:** วิเคราะห์เส้นทาง `/api/workloads/officer/dashboard` และ `/api/workloads/officer/inspect/{professor_id}` (การค้นหาและ Aggregation ข้ามหลายปี)\n- **Benchmark & Profiling:** วัด Response Time (p50/p95) และวิเคราะห์ `EXPLAIN ANALYZE` บน PostgreSQL\n- **Optimization:** เพิ่ม Database Indexes, ปรับ Query Aggregation ลด Subquery ซ้ำซ้อน, และปรับแต่ง `ThreadedConnectionPool`\n- **Cost Analysis:** ประเมินค่าใช้จ่าย EC2 + RDS + S3 และการเลือก Size / Caching Trade-offs\n\n### Assumptions\n- คอขวดหลักเกิดจากการทำ Correlated Subqueries ซ้ำซ้อนใน `get_officer_dashboard` และการไม่มี Index บนคอลัมน์ตัวกรอง\n\n### To Validate\n- ทดสอบวัดผลจริงด้วยชุดข้อมูลจำลองขนาดใหญ่ (หลายปีการศึกษา / อาจารย์จำนวนมาก) เพื่อเทียบตัวเลข Before–After"
+    },
+    {
+      "title": "Define V6 System Boundary",
+      "milestone": "V6 - Performance & Cost",
+      "labels": ["v6", "architecture", "performance"],
+      "state": "open",
+      "body": "### Goal\n- นิยามขอบเขตของ **V6 – Performance & Cost** เพื่อระบุ Critical Path เป้าหมาย ตัวชี้วัด และขอบเขตการปรับปรุงระบบ\n\n### V6 Context\n- การวัดผล ระบุ Bottleneck ปรับปรุงประสิทธิภาพจุดวิกฤต และวิเคราะห์ผลกระทบด้านต้นทุนของระบบบนคลาวด์\n\n### Inside the System\n- Critical Path Endpoints: `GET /api/workloads/officer/dashboard` และ `GET /api/workloads/officer/inspect/{professor_id}`\n- Database Indexing & Query Tuning บน PostgreSQL RDS\n- Connection Pool Configuration (`backend/app/core/database.py`)\n- เอกสารสรุปผล Benchmark Before–After และรายงานวิเคราะห์ต้นทุน Cloud\n\n### Outside the System\n- การย้ายระบบไปใช้ Microservices หรือ Kubernetes Cluster ที่ซับซ้อนเกินความจำเป็นของสเกลสาขาวิชา\n\n### External Actors\n- เจ้าหน้าที่ / ผู้บริหาร (ได้รับผลตอบสนองหน้า Dashboard ที่เร็วขึ้น)\n- สถาปนิก / ผู้ดูแลระบบ (ผู้วัดผล วิเคราะห์ และปรับจูนทรัพยากร)\n\n### External Systems / Data Sources\n- AWS EC2, AWS RDS (PostgreSQL), AWS S3 Static Hosting, CloudWatch / pg_stat_statements\n\n### Boundary Flows\n- **Benchmark Tool → API:** ยิง Load / Request จำลองตามเงื่อนไขปีการศึกษาและคำค้นหา\n- **API → PostgreSQL RDS:** รัน Query ที่ปรับปรุงแล้วผ่าน Connection Pool\n- **Monitoring → Architect:** ค่า Latency, Query Execution Plan และ Billing Metrics\n\n### Data Ownership / Source of Truth\n- หลักฐานการวัดผล Before–After (Response Time, Query Plan, Monthly Cost Estimate) ต้องอ้างอิงจากชุดทดสอบเดียวกันและตรวจสอบย้อนกลับได้\n\n### Assumptions / To Validate\n- การยุบ Subquery ซ้ำใน `get_officer_dashboard` (เช่น `m1_actual` กับ `m1_calc` ที่ปัจจุบัน Query ซ้ำสองรอบ) จะลดเวลาประมวลผล SQL ลงอย่างชัดเจน\n\n### Grill Questions / Challenges\n- การเพิ่ม Index หรือการทำ Materialized View / Caching มีผลต่อต้นทุน Storage และความสดใหม่ของข้อมูลอย่างไร?\n\n### Decisions After Grill\n- เน้น Query Refactoring (CTE/JOIN แทน Correlated Subquery ซ้ำ) และ B-Tree Indexes ก่อนเพิ่ม Hardware หรือ Cache Layer เพื่อประหยัดต้นทุน"
+    },
+    {
+      "title": "Issue 20: Profile & Optimize Critical Path (Dashboard Aggregation & Multi-Year Queries)",
+      "milestone": "V6 - Performance & Cost",
+      "labels": ["v6", "performance", "backend", "database"],
+      "state": "open",
+      "body": "### รายละเอียด\nวัดผลและปรับปรุงประสิทธิภาพ Critical Path ในการสรุปคะแนนและดึงรายละเอียดภาระงาน (`/api/workloads/officer/dashboard` และ `/api/workloads/officer/inspect/{professor_id}`)\n\n### Tasks\n- [ ] สร้างชุดข้อมูลทดสอบขนาดใหญ่ (หลายปีการศึกษา, หลายอาจารย์, หลายร้อยรายการ) และเก็บ Baseline Latency (Before)\n- [ ] รัน `EXPLAIN ANALYZE` เพื่อระบุจุดคอขวดใน `get_officer_dashboard` (เช่น Correlated Subqueries ที่รันซ้ำสำหรับ `m1_actual` / `m1_calc` ถึง `m5`)\n- [ ] Refactor SQL โดยใช้ CTE / `GROUP BY` รวมยอดต่อ `submission_id` แทน Subquery ซ้ำ และเพิ่ม Index (`submission_id`, `academic_year`, `semester`, `professor_id`)\n- [ ] วัดผลหลังปรับปรุง (After) และบันทึกหลักฐานเปรียบเทียบ Before–After\n\n### Acceptance Criteria\n- มีหลักฐาน Benchmark Before–After ที่วัดผลได้จริง (Response Time และ DB Execution Time ลดลงอย่างชัดเจน)\n- ผลลัพธ์คะแนนและ Tests ทั้งหมดยังถูกต้อง 100%"
+    },
+    {
+      "title": "Issue 21: Analyze Cloud Infrastructure Cost & Architectural Trade-offs",
+      "milestone": "V6 - Performance & Cost",
+      "labels": ["v6", "cost-optimization", "documentation"],
+      "state": "open",
+      "body": "### รายละเอียด\nวิเคราะห์ผลกระทบด้านต้นทุนของระบบ FRWS บน AWS (EC2, RDS, S3) และสรุป Architectural Trade-offs ของทางเลือกในการปรับปรุงประสิทธิภาพ\n\n### Tasks\n- [ ] รวบรวมสเปกและค่าใช้จ่ายรายเดือนของทรัพยากรปัจจุบัน (EC2 Backend, RDS PostgreSQL, S3 Static Website, Data Transfer)\n- [ ] เปรียบเทียบต้นทุนและผลกระทบระหว่าง Optimization ทางซอฟต์แวร์ (Query/Index) กับการอัปเกรด Instance หรือเพิ่ม Redis/Cache\n- [ ] จัดทำเอกสารสรุป Cost & Trade-off Analysis พร้อมคำแนะนำสำหรับการใช้งานจริงของสาขาวิชา\n\n### Acceptance Criteria\n- มีตารางประเมินค่าใช้จ่าย Cloud รายเดือนที่อ้างอิงราคาจริงและอธิบายเหตุผลการเลือก Architecture อย่างชัดเจน"
+    },
+    {
+      "title": "Define Project and V7 Direction",
+      "milestone": "V7 - Integrated System",
+      "labels": ["v7", "planning", "architecture"],
+      "state": "open",
+      "body": "### Primary User\n- ผู้บริหารสาขาวิชา เจ้าหน้าที่ อาจารย์ ผู้ตรวจสอบ และบุคคลทั่วไป (ครบทุกกลุ่มผู้ใช้งาน)\n\n### Problem\n- ต้องมั่นใจว่าความสามารถทั้งหมดตั้งแต่ V1–V6 ทำงานบูรณาการร่วมกันได้อย่างราบรื่น ตั้งแต่ต้นน้ำ (กรอกภาระงาน/ดึงข้อมูลภายนอก) จนถึงปลายน้ำ (อนุมัติ, ออกร่าง Workload Sheet / รายงานประจำปี, เผยแพร่โปรไฟล์สาธารณะ) และผ่านการทบทวนสถาปัตยกรรมอย่างรอบด้าน\n\n### Current Situation\n- ระบบย่อยต่าง ๆ ถูกพัฒนาขึ้นตามลำดับเวอร์ชัน แต่ต้องมีการทดสอบบูรณาการทั้งระบบและการประเมินสถาปัตยกรรมตาม Constraints จริงของสาขาวิชา\n\n### Desired Outcome\n- ระบบ FRWS พร้อมใช้งานระดับสาขาวิชาอย่างสมบูรณ์ มีเอกสารทบทวนสถาปัตยกรรมครบทั้ง Security, Availability, Scalability, Performance, Cost และแนวทางแลกเปลี่ยนข้อมูลกับระบบอื่นในอนาคต (FR10)\n\n### Project Vision\n- ส่งมอบระบบผลงานและภาระงานอาจารย์แบบบูรณาการที่มั่นคง ปลอดภัย ตรวจสอบได้ และพร้อมขยายผลในอนาคต\n\n### V7 Direction (Integrated System)\n- **End-to-End Integration:** ทดสอบความสอดคล้องของข้อมูลข้าม V1–V4 (Public Profile <-> Teacher Workspace <-> Officer Dashboard <-> CSV Workload Sheet)\n- **Architecture Review:** ทบทวน Security, Availability, Scalability, Performance, Cost และ Trade-offs\n- **Interoperability Strategy:** วางแนวทางรับ-ส่งข้อมูลกับระบบภายนอก (CSV / API / Pipeline) ตามข้อจำกัดด้านสิทธิ์และความถูกต้อง\n\n### Assumptions\n- สาขาวิชาจะนำระบบไปใช้ประกอบการจัดทำ Workload Sheet และรายงานประจำปีโดยอิงกติกาคะแนนที่ตรวจสอบได้\n\n### To Validate\n- ยืนยันความพร้อมใช้งานจริงครบทุก Test Scenarios และตรวจสอบช่องโหว่หรือจุดเสี่ยงก่อนส่งมอบ"
+    },
+    {
+      "title": "Define V7 System Boundary",
+      "milestone": "V7 - Integrated System",
+      "labels": ["v7", "architecture", "integration"],
+      "state": "open",
+      "body": "### Goal\n- นิยามขอบเขตของ **V7 – Integrated System** สำหรับการบูรณาการระบบทั้งหมดเข้าด้วยกันและการทบทวนสถาปัตยกรรมสำหรับการนำไปใช้จริงในสาขาวิชา\n\n### V7 Context\n- การหลอมรวมข้อมูลอาจารย์ ผลงานวิชาการ ภาระงาน กระบวนการรับรอง การรายงานผล และกลไก Automation/Optimization เข้าเป็นระบบเดียวที่สมบูรณ์\n\n### Inside the System\n- End-to-End Lifecycle: Data Ingestion (V1/V2) → Teacher Entry & Live Scoring (V3) → Officer Verification (V3/V4) → Department Aggregation & CSV Workload Sheet (V4) → Public Approved Output (V1/V2) → CI/CD & Performance Tuning (V5/V6)\n- เอกสารทบทวนสถาปัตยกรรมซอฟต์แวร์และคลาวด์ (Well-Architected Review)\n\n### Outside the System\n- ระบบ HR / ระบบบริหารเงินเดือนกลางของมหาวิทยาลัย (เชื่อมต่อในรูปแบบส่งออกไฟล์ CSV / แนวทาง API ในอนาคตตาม FR10)\n\n### External Actors\n- ผู้ใช้ทั่วไป, อาจารย์, เจ้าหน้าที่สาขาวิชา, ผู้ตรวจสอบ, ผู้บริหาร/ผู้ดูแลระบบ\n\n### External Systems / Data Sources\n- OpenAlex API / ไฟล์นำเข้าข้อมูล / ระบบ Excel ของสาขาวิชา\n\n### Boundary Flows\n- **All Actors ↔ Integrated FRWS:** การไหลของข้อมูลแบบครบวงจรภายใต้สิทธิ์ตามบทบาทและ Auditability ของสูตรคำนวณคะแนน\n\n### Data Ownership / Source of Truth\n- PostgreSQL RDS + กติกาคะแนนใน `workload_rules.json` เป็น Source of Truth เดียวของทั้ง Frontend, Backend และรายงานที่ส่งออก\n\n### Assumptions / To Validate\n- การเปลี่ยนแปลงสถานะเป็น `APPROVED` ต้องสะท้อนทั้งใน Dashboard เจ้าหน้าที่, การล็อกแก้ไขฝั่งอาจารย์ และการแสดงผลหน้าสาธารณะอย่างสอดคล้องกัน\n\n### Grill Questions / Challenges\n- หากต้องขยายระบบไปใช้ระดับคณะหรือเชื่อมต่อระบบทะเบียน/HR ในอนาคต Architecture ปัจจุบันมีข้อจำกัดและ Trade-offs อะไรบ้าง?\n\n### Decisions After Grill\n- สรุปทางเลือกและ Trade-offs ไว้ใน Architecture Evaluation Document พร้อมแผนขยาย Scalability (Stateless FastAPI + Managed RDS + S3/CloudFront)"
+    },
+    {
+      "title": "Issue 22: End-to-End Integration of Profile, Workload, Verification & Workload Sheet Export",
+      "milestone": "V7 - Integrated System",
+      "labels": ["v7", "integration", "testing"],
+      "state": "open",
+      "body": "### รายละเอียด\nทดสอบและยืนยันการบูรณาการระบบครบวงจรตั้งแต่การกรอกข้อมูลอาจารย์ การตรวจสอบรับรอง การเผยแพร่ข้อมูลที่อนุมัติแล้วบนหน้าสาธารณะ จนถึงการส่งออกร่าง Workload Sheet / รายงานประจำปี\n\n### Tasks\n- [ ] ทดสอบ Flow อาจารย์เพิ่มภาระงานครบ 5 หมวด -> ระบบคำนวณคะแนนอัตโนมัติ -> ส่งตรวจ\n- [ ] ทดสอบ Flow เจ้าหน้าที่ตรวจสอบใน Dashboard -> เปิด Inspect Modal -> ส่งกลับแก้ไข -> อาจารย์แก้ไข -> เจ้าหน้าที่อนุมัติ\n- [ ] ตรวจสอบว่าข้อมูลที่ `APPROVED` แล้วแสดงผลในหน้าโปรไฟล์สาธารณะ (`teacher.html`) อย่างถูกต้องและไม่เปิดเผยข้อมูลลับ\n- [ ] ทดสอบส่งออก CSV Workload Sheet ทั้งรายบุคคลและทั้งสาขา และตรวจยอดตรงกับฐานข้อมูล\n\n### Acceptance Criteria\n- ข้อมูลทั้งระบบเชื่อมโยงสอดคล้องกันครบ 100% ตั้งแต่ V1 ถึง V4 โดยไม่พบข้อมูลตกหล่นหรือสถานะขัดแย้งกัน"
+    },
+    {
+      "title": "Issue 23: Conduct Well-Architected Review (Security, Availability, Scalability, Performance, Cost)",
+      "milestone": "V7 - Integrated System",
+      "labels": ["v7", "architecture", "security", "documentation"],
+      "state": "open",
+      "body": "### รายละเอียด\nจัดทำรายงานทบทวนสถาปัตยกรรมซอฟต์แวร์และคลาวด์ของระบบ FRWS เพื่อประกอบการประเมินและวางแผนใช้งานระดับสาขาวิชาในอนาคต\n\n### Tasks\n- [ ] ทบทวนด้าน **Security:** JWT Auth, bcrypt, RBAC, Non-public RDS, Parameterized SQL, XSS/Input validation\n- [ ] ทบทวนด้าน **Availability & Operations:** Health check (`/api/health`), Systemd auto-restart, CI-gated deployment & rollback\n- [ ] ทบทวนด้าน **Performance & Scalability:** Stateless API, Connection Pooling, Indexing, แนวทางการ Scale เมื่อผู้ใช้/ข้อมูลเพิ่ม\n- [ ] ทบทวนด้าน **Cost & Design Trade-offs:** เหตุผลการเลือก Tech Stack, ทางเลือกการจัดเก็บไฟล์หลักฐานและการแลกเปลี่ยนข้อมูล (FR10)\n\n### Acceptance Criteria\n- มีเอกสาร Architecture Evaluation & Trade-off Analysis ฉบับสมบูรณ์อ้างอิงหลักฐานจริงจากโค้ดและผลทดสอบใน Repository"
+    }
+  ]
+}
