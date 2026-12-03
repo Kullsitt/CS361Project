@@ -14,12 +14,13 @@ after the named CI check succeeds. It installs backend requirements, restarts
 `fastapi.service`, checks the local health endpoint, and attempts rollback if
 deployment fails.
 
-## Confirmed by repository files
+## Confirmed by repository files and AWS console
 
 - Frontend assets are in `public/`; API URLs are configured in JavaScript.
-- The frontend currently contains an HTTP API URL. Confirm whether a TLS
-  terminator or HTTPS reverse proxy exists before presenting the network path
-  as HTTPS.
+- The frontend is served directly from the S3 static website endpoint over
+  HTTP; there is no CloudFront in the current path.
+- The browser calls the FastAPI service directly on EC2 by URL over HTTP; there
+  is no load balancer in the current path.
 - Backend: FastAPI and Uvicorn; the deployment docs describe an Ubuntu EC2
   checkout at `/home/ubuntu/backend` and a `fastapi.service` systemd unit.
 - The backend reads DB configuration from `backend/.env` locally and from the
@@ -27,6 +28,13 @@ deployment fails.
   materials.
 - Database: PostgreSQL on AWS RDS. The configured RDS endpoint indicates
   `us-east-1`; the configured database name is `cs361_db`.
+- AWS console confirms RDS `Publicly accessible: No`. Its DB subnet group uses
+  public subnets, and the RDS security group allows TCP 5432 from the EC2
+  security group only. Do not describe this as a private DB subnet group.
+- The migration handoff records that the schema and 23 faculty profiles were
+  loaded. It also records no login accounts, publications, or workload
+  submissions, and no completed visual end-to-end browser validation. Recheck
+  live status before presenting.
 - The connection pool is configured for at most 20 connections.
 - CI is defined in `.github/workflows/ci.yml`; deployment mechanics are
   described in `docs/deployment-setup.md` and implemented by
@@ -38,20 +46,24 @@ deployment fails.
 - The checked-in deployment model uses systemd on EC2; the repository contains
   no Docker/ECS/EKS or Lambda deployment configuration.
 
-## Confirm in AWS / on the live service
+## Still to confirm in AWS / on the live service
 
-1. Where are `public/` files actually hosted (for example S3/CloudFront,
-   another web server, or opened from a local/static host)?
-2. Is the API exposed directly on the EC2 public address, or through a load
-   balancer/reverse proxy and HTTPS domain?
-3. Is the EC2 instance running, and are `fastapi.service` and
+1. What subnet and inbound rules are used by EC2, and is the direct API URL
+   restricted to intended clients?
+2. Is the EC2 instance running, and are `fastapi.service` and
    `frws-deploy.timer` enabled and healthy?
-4. Is the RDS instance private, and does its security group allow PostgreSQL
-   only from the EC2 security group?
-5. Are the configured EC2/RDS resources production, staging, or a development
+3. Are the configured EC2/RDS resources production, staging, or a development
    environment?
 
 ## Diagram
 
-See [system-architecture.svg](./system-architecture.svg). It is designed as a
-16:10 slide graphic and marks deployment details that need live verification.
+![Original project architecture diagram](../architecture-current.png)
+
+The image above is embedded unchanged. It shows the high-level components and
+flows, but does not show the VPC boundary, HTTP protocol, RDS public-access
+setting, public DB subnet group, or the RDS security-group source restriction.
+State those verified details separately during the presentation.
+
+Miro-ready station content and the current-state ADR are in
+[architecture-review-station.md](./architecture-review-station.md) and
+[ADR-001](./adr/001-current-aws-architecture.md).
