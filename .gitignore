@@ -7,3 +7,4 @@ processed_teachers.txt
 __pycache__/
 .pytest_cache/
 tests/workload-mobile.png
+.tmp-migration/

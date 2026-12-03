@@ -1,4 +1,4 @@
-const API_URL = typeof API_BASE_URL !== 'undefined' ? API_BASE_URL : 'http://54.83.121.231/api';
+const API_URL = typeof API_BASE_URL !== 'undefined' ? API_BASE_URL : 'http://44.219.11.153/api';
 
 (async () => {
   // 1. ตรวจสอบการเข้าสู่ระบบ (Authentication Check)

@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. CONFIGURATION & STATE MANAGEMENT
 // =========================================================================
-const API_BASE_URL = "http://54.83.121.231/api";
+const API_BASE_URL = "http://44.219.11.153/api";
 
 const state = {
   teacherId: new URLSearchParams(window.location.search).get('id'),

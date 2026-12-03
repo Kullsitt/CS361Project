@@ -1,6 +1,6 @@
 // Use the configured API or the project EC2 API, regardless of the page host.
 window.DashboardAPI = {
-  base: typeof API_BASE_URL !== 'undefined' ? API_BASE_URL : 'http://54.83.121.231/api',
+  base: typeof API_BASE_URL !== 'undefined' ? API_BASE_URL : 'http://44.219.11.153/api',
   async request(path, options = {}) {
     const token = localStorage.getItem('token');
     if (!token) { location.href = 'login.html'; throw new Error('กรุณาเข้าสู่ระบบ'); }

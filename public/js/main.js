@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://54.83.121.231/api';
+const API_BASE_URL = 'http://44.219.11.153/api';
 
 document.addEventListener('DOMContentLoaded', () => {
   renderAuthNav();
