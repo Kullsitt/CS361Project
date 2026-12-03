@@ -233,7 +233,10 @@
       const card = document.createElement('article'); card.className = 'workload-record';
       const catLabel = categories[record.category] ? categories[record.category][0] : record.category;
       const badge = document.createElement('p'); badge.className = 'eyebrow'; badge.textContent = `${catLabel} · ${record.semester === 'summer' ? 'ฤดูร้อน' : 'ภาค ' + record.semester}/${record.year}`;
-      const title = document.createElement('h4'); title.textContent = record.title;
+      const title = document.createElement('h4');
+      title.textContent = record.course_name_th && record.course_name_th !== record.title
+        ? `${record.title} ${record.course_name_th}`
+        : record.title;
       const type = document.createElement('p'); type.className = 'muted'; type.textContent = (record.subtype || '').replace(/^\d+(?:\.\d+)*\s+/, '');
       const summary = document.createElement('p'); summary.className = 'muted';
       

@@ -399,7 +399,7 @@ async function openInspectModal(profId) {
             (data.teaching || []).forEach(item => {
                 html += `
                   <tr>
-                    <td><b>${item.course_code || ''}</b> ${item.section ? `(Sec ${item.section})` : ''}</td>
+                    <td><b>${item.course_code || ''}</b>${item.course_name_th ? ` ${item.course_name_th}` : ''} ${item.section ? `(Sec ${item.section})` : ''}</td>
                     <td>${item.role_type || 'ผู้สอนวิชาบรรยาย/ปฏิบัติการ'}</td>
                     <td>${item.credits || 0} นก. (${item.hours || 0} ชม.)</td>
                     <td>${item.share || 100}%</td>
@@ -772,7 +772,7 @@ function exportTeacherCSV() {
     // หมวด 1: งานสอน
     (details.teaching || []).forEach(item => {
         hasItems = true;
-        const code = `${item.course_code || ''} ${item.section ? `(Sec ${item.section})` : ''}`.trim();
+        const code = [item.course_code, item.course_name_th, item.section ? `(Sec ${item.section})` : ''].filter(Boolean).join(' ');
         const role = item.role_type || 'ผู้สอนวิชาบรรยาย/ปฏิบัติการ';
         const qty = `${item.credits || 0} นก. (${item.hours || 0} ชม.)`;
         csv += `หมวด 1: งานสอน,${escapeCsv(code)},${escapeCsv(role)},${escapeCsv(qty)},${item.share || 100}%,${Number(item.score || 0).toFixed(2)},${escapeCsv(item.evidence_url || '—')}\n`;

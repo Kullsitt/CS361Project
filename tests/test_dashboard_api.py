@@ -308,6 +308,50 @@ class DashboardTests(unittest.TestCase):
                 update_profile({field: 'changed'}, {'id':'owner'}, None)
             self.assertEqual(error.exception.status_code, 422)
 
+    def test_teaching_workload_course_name_th_compatibility(self):
+        record = validate(dict(example(), course_name_th='วิศวกรรมซอฟต์แวร์'))
+        table, values = columns(record)
+        self.assertEqual(table, 'teaching_workloads')
+        self.assertEqual(values['course_code'], 'CS999')
+        self.assertEqual(values['course_name_th'], 'วิศวกรรมซอฟต์แวร์')
+        returned = from_row(table, dict(values, id='test', academic_year=2567, semester=2))
+        self.assertEqual(returned['title'], 'CS999')
+        self.assertEqual(returned['course'], 'CS999')
+        self.assertEqual(returned['course_name_th'], 'วิศวกรรมซอฟต์แวร์')
+
+        legacy = from_row('teaching_workloads', {
+            'id': 'legacy-1', 'academic_year': 2566, 'semester': 1,
+            'course_code': None, 'course_name_th': 'ระบบฐานข้อมูล', 'score': 100,
+        })
+        self.assertEqual(legacy['title'], 'ระบบฐานข้อมูล')
+        self.assertEqual(legacy['course_name_th'], 'ระบบฐานข้อมูล')
+
+    def test_publications_and_workloads_api_compatibility(self):
+        from unittest.mock import Mock
+        cursor = Mock()
+        cursor.fetchall.return_value = []
+        cursor.fetchone.return_value = {'id': 'pub-1', 'title': 'Paper', 'authors': []}
+        conn = Mock()
+        conn.cursor.return_value = cursor
+
+        async def check():
+            transport = httpx.ASGITransport(app=app)
+            async with httpx.AsyncClient(transport=transport, base_url='http://test') as client:
+                app.dependency_overrides[get_db] = lambda: conn
+                resp_pubs = await client.get('/api/publications')
+                self.assertEqual(resp_pubs.status_code, 200)
+                resp_pub_prof = await client.get('/api/publications/professor/00000000-0000-0000-0000-000000000001')
+                self.assertEqual(resp_pub_prof.status_code, 200)
+                resp_wl = await client.get(
+                    '/api/workloads/by-category',
+                    params={'professor_id': '00000000-0000-0000-0000-000000000001', 'category': 'TEACHING'},
+                )
+                self.assertEqual(resp_wl.status_code, 200)
+        try:
+            asyncio.run(check())
+        finally:
+            app.dependency_overrides.clear()
+
 
 if __name__ == '__main__':
     unittest.main()

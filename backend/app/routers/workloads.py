@@ -270,8 +270,9 @@ def get_public_workloads_by_category(
     queries = {
         "TEACHING": """
             SELECT
-                COALESCE(tw.course_code, '') AS title,
+                COALESCE(NULLIF(tw.course_code, ''), tw.course_name_th, '') AS title,
                 tw.course_code,
+                tw.course_name_th,
                 tw.workload_subtype AS work_type,
                 tw.role_type AS role,
                 tw.credits,
@@ -468,6 +469,7 @@ def inspect_professor_workload(
             cursor.execute("""
                 SELECT 
                     COALESCE(course_code, '') AS course_code,
+                    COALESCE(course_name_th, '') AS course_name_th,
                     COALESCE(section, 1) AS section,
                     COALESCE(credits, 0) AS credits,
                     COALESCE(workload_hours, 0) AS hours,

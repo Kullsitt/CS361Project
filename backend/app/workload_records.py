@@ -92,6 +92,9 @@ def validate(data):
     if table_for(code) == 'teaching_workloads':
         result['course'] = text(result.get('course') or result['title'], 'รหัสวิชา', 20)
         result['title'] = result['course']
+        if 'course_name_th' in data:
+            raw_name = data.get('course_name_th')
+            result['course_name_th'] = (text(raw_name, 'ชื่อวิชา', 255) or None) if raw_name is not None else None
     weight = role['weight']
     if code == '1.1':
         count = result['students']
@@ -114,6 +117,8 @@ def columns(record):
         values['work_type'] = record['subtype']
     if table == 'teaching_workloads':
         values['workload_hours'] = values['workload_hours'] or 0
+        if 'course_name_th' in record:
+            values['course_name_th'] = record['course_name_th']
     if table in ('administrative_work_items', 'service_work_items'):
         config = RULES[record['subtype'].split(' ')[0]]
         weight = next(role['weight'] for role in config['roles'] if role['name'] == record['role'])
@@ -128,6 +133,8 @@ def from_row(table, row):
     result.update(id=f"{table}:{row['id']}", year=row['academic_year'],
                   semester='summer' if str(row['semester']) == '3' else str(row['semester']),
                   category=config['category'] if config else {'teaching_workloads':'teaching', 'student_project_supervisions':'teaching', 'thesis_supervisions':'teaching', 'academic_work_items':'academic', 'administrative_work_items':'admin', 'service_work_items':'service'}[table],
-                  editable=bool(config), title=result.get('title') or row.get('course_code') or 'รายการเดิม',
+                  editable=bool(config), title=result.get('title') or row.get('course_code') or row.get('course_name_th') or 'รายการเดิม',
                   score_status=result.get('score_status') or ('pending' if row.get('score') is None else 'calculated'))
+    if table == 'teaching_workloads':
+        result['course_name_th'] = row.get('course_name_th')
     return result

@@ -47,7 +47,7 @@ def main():
                 cur.execute('SELECT pg_my_temp_schema() = relnamespace FROM pg_class WHERE oid = %s::regclass', (table,))
                 assert cur.fetchone()[0], f'Unsafe target: {table}'
             cur.execute((root / 'backend/migrations/001_dashboard_fields.sql').read_text(encoding='utf-8'))
-            cur.execute((root / 'backend/migrations/002_remove_course_name.sql').read_text(encoding='utf-8'))
+            cur.execute((root / 'backend/migrations/003_restore_original_schema.sql').read_text(encoding='utf-8'))
             owner, other = str(uuid4()), str(uuid4())
             for who in (owner, other):
                 cur.execute("INSERT INTO professors (id, first_name_th, last_name_th, email) VALUES (%s, 'Test', 'Dashboard', %s)", (who, who + '@example.com'))

@@ -46,7 +46,7 @@ def main():
                 cur.execute("SELECT tablename FROM pg_tables WHERE schemaname='public'")
                 if cur.fetchall():
                     raise RuntimeError('Refusing bootstrap: public schema already has tables.')
-                for name in ('000_initial_schema.sql', '001_dashboard_fields.sql', '002_remove_course_name.sql'):
+                for name in ('000_initial_schema.sql', '001_dashboard_fields.sql', '003_restore_original_schema.sql'):
                     cur.execute((ROOT / 'backend/migrations' / name).read_text(encoding='utf-8'))
                 cur.executemany('INSERT INTO professors (' + ','.join(columns) + ') VALUES (' +
                                 ','.join(['%s'] * len(columns)) + ')',
