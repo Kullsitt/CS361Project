@@ -18,6 +18,31 @@ class StatusUpdatePayload(BaseModel):
 
 OFFICER_ROLES = {"officer", "reviewer", "admin", "manager"}
 REVIEW_ROLES = {"officer", "reviewer", "admin"}
+CATEGORY_CAPS = (
+    ("m1_actual", "m1_calc", 900.0),
+    ("m2_actual", "m2_calc", 900.0),
+    ("m3_actual", "m3_calc", 400.0),
+    ("m4_actual", "m4_calc", 300.0),
+    ("m5_actual", "m5_calc", 100.0),
+)
+MAX_TOTAL_CALC_SCORE = 2000.0
+
+
+def apply_category_caps(rows):
+    """Apply per-category caps (900/900/400/300/100) and overall cap (2000)."""
+    for row in rows:
+        total_actual = 0.0
+        total_calc = 0.0
+        for actual_key, calc_key, cap in CATEGORY_CAPS:
+            actual_val = float(row.get(actual_key) or 0)
+            capped_val = round(min(max(actual_val, 0.0), cap), 2)
+            row[actual_key] = round(actual_val, 2)
+            row[calc_key] = capped_val
+            total_actual += actual_val
+            total_calc += capped_val
+        row["total_actual"] = round(total_actual, 2)
+        row["total_calc"] = round(min(total_calc, MAX_TOTAL_CALC_SCORE), 2)
+    return rows
 
 
 def get_officer_dashboard(
@@ -27,7 +52,7 @@ def get_officer_dashboard(
     academic_year: Optional[int] = None,
     semester: Optional[int] = None,
 ):
-    """Return one row per submission with selected raw scores grouped by category."""
+    """Return one row per submission with raw and category-capped scores."""
     cursor = conn.cursor(cursor_factory=RealDictCursor)
     query = """
         SELECT
@@ -131,7 +156,7 @@ def get_officer_dashboard(
 
     try:
         cursor.execute(query, tuple(params))
-        return cursor.fetchall() or []
+        return apply_category_caps(cursor.fetchall() or [])
     except Exception:
         log.exception("Could not load officer workload dashboard")
         raise HTTPException(

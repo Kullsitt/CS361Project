@@ -42,7 +42,7 @@ def owned_item(cur, key, user):
 
 
 def check_editable(status):
-    if status and str(status).upper() not in ('DRAFT', 'PENDING'):
+    if status and str(status).upper() not in ('DRAFT', 'PENDING', 'REJECTED'):
         raise HTTPException(409, 'ภาระงานผ่านการพิจารณาแล้ว กรุณาติดต่อเจ้าหน้าที่ก่อนแก้ไข')
 
 
@@ -85,8 +85,8 @@ def list_workloads(user=Depends(get_current_user), conn=Depends(get_db)):
                     WHERE s.professor_id::text = %s ORDER BY s.academic_year DESC, s.semester DESC, i.created_at DESC''', (user['id'],))
                 for row in cur.fetchall():
                     item = from_row(table, row)
-                    item['editable'] = item['editable'] and str(row['submission_status'] or 'PENDING').upper() in ('DRAFT', 'PENDING')
-                    item['deletable'] = str(row['submission_status'] or 'PENDING').upper() in ('DRAFT', 'PENDING')
+                    item['editable'] = item['editable'] and str(row['submission_status'] or 'PENDING').upper() in ('DRAFT', 'PENDING', 'REJECTED')
+                    item['deletable'] = str(row['submission_status'] or 'PENDING').upper() in ('DRAFT', 'PENDING', 'REJECTED')
                     result.append(item)
             try:
                 cur.execute('''SELECT i.*, s.academic_year, s.semester, s.status AS submission_status

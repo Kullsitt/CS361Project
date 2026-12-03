@@ -50,29 +50,30 @@
       <div>
         <label style="font-size:12px; color:#666; display:block; font-weight:600; margin-bottom:4px;">ปีการศึกษา / ภาค</label>
         <select id="term-filter" onchange="filterData()">
-          <option value="2-2567">ภาคการศึกษา 2 / 2567</option>
+          <option value="ALL">ทุกปีการศึกษา / ทุกภาค</option>
+          <option value="2-2567" selected>ภาคการศึกษา 2 / 2567</option>
           <option value="1-2567">ภาคการศึกษา 1 / 2567</option>
           <option value="2-2566">ภาคการศึกษา 2 / 2566</option>
         </select>
       </div>
 
       <div>
-        <label style="font-size:12px; color:#666; display:block; font-weight:600; margin-bottom:4px;">โครงการ/ภาควิชาที่สอน</label>
-        <select id="track-filter" onchange="filterData()">
-          <option value="ALL">โครงการทั้งหมด (ปกติ/พิเศษ/CyberSec)</option>
-          <option value="REGULAR">ภาคปกติ</option>
-          <option value="SPECIAL">ภาคพิเศษ</option>
-          <option value="CYBER">Cyber Security</option>
+        <label style="font-size:12px; color:#666; display:block; font-weight:600; margin-bottom:4px;">สถานะการอนุมัติ</label>
+        <select id="approval-filter" onchange="filterData()">
+          <option value="ALL">สถานะทั้งหมด</option>
+          <option value="PENDING">รอตรวจสอบ</option>
+          <option value="APPROVED">อนุมัติแล้ว</option>
+          <option value="REJECTED">ส่งกลับแก้ไข</option>
         </select>
       </div>
 
       <div>
-        <label style="font-size:12px; color:#666; display:block; font-weight:600; margin-bottom:4px;">สถานะการประเมิน (ขั้นต่ำ 650 คะแนน)</label>
+        <label style="font-size:12px; color:#666; display:block; font-weight:600; margin-bottom:4px;">เกณฑ์การประเมิน (ขั้นต่ำ 650 คะแนน)</label>
         <select id="status-filter" onchange="filterData()">
-          <option value="ALL">สถานะทั้งหมด</option>
+          <option value="ALL">เกณฑ์ทั้งหมด</option>
           <option value="PASS">ผ่านเกณฑ์ (≥ 650 คะแนน)</option>
           <option value="FAIL">ต่ำกว่าเกณฑ์ (&lt; 650 คะแนน)</option>
-          <option value="PENDING">รอตรวจสอบเอกสาร</option>
+          <option value="LOW_CREDITS">หน่วยกิตสอนต่ำกว่า 6.00</option>
         </select>
       </div>
 
@@ -92,7 +93,7 @@
         <div class="kpi-info">
           <h4>อาจารย์ในสาขาวิชา</h4>
           <div class="kpi-value" id="kpi-total-faculty">0 คน</div>
-          <div class="kpi-sub">สอนข้ามโครงการ - คน</div>
+          <div class="kpi-sub" id="kpi-unique-faculty">อาจารย์ที่มีข้อมูล 0 คน</div>
         </div>
         <div class="kpi-icon red"><i class="fa fa-users"></i></div>
       </div>
@@ -139,7 +140,7 @@
           <thead>
             <tr>
               <th>ชื่อ-สกุล / ตำแหน่ง</th>
-              <th>โครงการที่สอน</th>
+              <th>ภาควิชา / รอบประเมิน</th>
               <th>หน่วยกิตสอน</th>
               <th>หมวด 1 (สอน)<br><small>เพดาน 900</small></th>
               <th>หมวด 2 (วิชาการ)<br><small>เพดาน 900</small></th>

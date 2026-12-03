@@ -19,34 +19,75 @@ function getStoredRole() {
     }
 }
 
+const OFFICER_DASHBOARD_ROLES = [
+    'officer', 'staff', 'branch_officer', 'department_officer',
+    'reviewer', 'auditor', 'data_owner', 'data-owner', 'data_reviewer',
+    'manager', 'executive', 'admin', 'administrator', 'system_admin'
+];
+const REVIEW_ROLES = [
+    'officer', 'staff', 'branch_officer', 'department_officer',
+    'reviewer', 'auditor', 'data_owner', 'data-owner', 'data_reviewer',
+    'admin', 'administrator', 'system_admin'
+];
+
 function hasOfficerDashboardRole(role = getStoredRole()) {
-    return true;
+    return OFFICER_DASHBOARD_ROLES.includes(role);
 }
 
-function canReviewSubmissions() {
-    return true;
+function canReviewSubmissions(role = getStoredRole()) {
+    return REVIEW_ROLES.includes(role);
 }
 
-function canInspectWorkloads() {
-    return true;
+function canInspectWorkloads(role = getStoredRole()) {
+    return REVIEW_ROLES.includes(role);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const token = localStorage.getItem('token') || localStorage.getItem('access_token');
+    if (!token) {
+        window.location.replace('login.html');
+        return;
+    }
+    const storedRole = getStoredRole();
+    if (storedRole && !hasOfficerDashboardRole(storedRole)) {
+        window.location.replace('index.html');
+        return;
+    }
+
     const termFilter = document.getElementById('term-filter');
-    const trackFilter = document.getElementById('track-filter');
+    const approvalFilter = document.getElementById('approval-filter');
     const statusFilter = document.getElementById('status-filter');
     const searchInput = document.getElementById('search-lecturer');
 
     if (termFilter) termFilter.addEventListener('change', filterData);
-    if (trackFilter) trackFilter.addEventListener('change', filterData);
+    if (approvalFilter) approvalFilter.addEventListener('change', filterData);
     if (statusFilter) statusFilter.addEventListener('change', filterData);
     if (searchInput) searchInput.addEventListener('input', filterData);
 
     loadDashboardData();
 });
 
+function syncTermFilterOptions(rawList) {
+    const termFilter = document.getElementById('term-filter');
+    if (!termFilter) return;
+    const existing = new Set(Array.from(termFilter.options, opt => opt.value));
+    rawList.forEach(item => {
+        if (item.academic_year && item.semester) {
+            const val = `${item.semester}-${item.academic_year}`;
+            if (!existing.has(val)) {
+                existing.add(val);
+                const opt = document.createElement('option');
+                opt.value = val;
+                opt.textContent = `ภาคการศึกษา ${item.semester} / ${item.academic_year}`;
+                termFilter.appendChild(opt);
+            }
+        }
+    });
+}
+
 async function loadDashboardData() {
     const termVal = document.getElementById('term-filter')?.value || '2-2567';
+    const approvalVal = document.getElementById('approval-filter')?.value || 'ALL';
     const statusVal = document.getElementById('status-filter')?.value || 'ALL';
     const searchVal = document.getElementById('search-lecturer')?.value || '';
 
@@ -69,6 +110,17 @@ async function loadDashboardData() {
             headers: headers
         });
 
+        if (response.status === 401) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('user');
+            window.location.replace('login.html');
+            return;
+        }
+        if (response.status === 403) {
+            window.location.replace('index.html');
+            return;
+        }
         if (!response.ok) throw new Error(`HTTP Error status: ${response.status}`);
 
         const resData = await response.json();
@@ -79,6 +131,8 @@ async function loadDashboardData() {
         } else if (resData && Array.isArray(resData.submissions)) {
             rawList = resData.submissions;
         }
+
+        syncTermFilterOptions(rawList);
 
         // กรองปี/ภาคการศึกษาบน Frontend เพิ่มเติมกรณี API ส่งมาหลายรอบ
         if (termVal && termVal !== 'ALL') {
@@ -96,15 +150,24 @@ async function loadDashboardData() {
 
         globalLecturersData = rawList;
 
+        const approvalStatus = approvalVal.toUpperCase();
+        if (approvalStatus === 'APPROVED') {
+            globalLecturersData = globalLecturersData.filter(item => String(item.status || '').toUpperCase() === 'APPROVED');
+        } else if (approvalStatus === 'REJECTED') {
+            globalLecturersData = globalLecturersData.filter(item => String(item.status || '').toUpperCase() === 'REJECTED');
+        } else if (approvalStatus === 'PENDING') {
+            globalLecturersData = globalLecturersData.filter(item =>
+                ['PENDING', 'DRAFT', ''].includes(String(item.status || '').toUpperCase())
+            );
+        }
+
         const reviewStatus = statusVal.toUpperCase();
         if (reviewStatus === 'PASS') {
             globalLecturersData = globalLecturersData.filter(isScorePassing);
         } else if (reviewStatus === 'FAIL') {
             globalLecturersData = globalLecturersData.filter(item => !isScorePassing(item));
-        } else if (reviewStatus === 'PENDING') {
-            globalLecturersData = globalLecturersData.filter(item =>
-                ['PENDING', 'DRAFT', ''].includes(String(item.status || '').toUpperCase())
-            );
+        } else if (reviewStatus === 'LOW_CREDITS') {
+            globalLecturersData = globalLecturersData.filter(item => Number(item.credits || 0) < 6);
         }
 
         updateKPIs(globalLecturersData, rawList.length);
@@ -119,8 +182,21 @@ async function loadDashboardData() {
 }
 
 function getTotalCalculatedScore(item) {
-    return ['m1_calc', 'm2_calc', 'm3_calc', 'm4_calc', 'm5_calc']
-        .reduce((total, key) => total + Number(item[key] || 0), 0) || Number(item.total_score || 0);
+    if (item.total_calc !== undefined && item.total_calc !== null) {
+        return Math.min(Number(item.total_calc), 2000);
+    }
+    const caps = [
+        ['m1_calc', 'm1_actual', 900],
+        ['m2_calc', 'm2_actual', 900],
+        ['m3_calc', 'm3_actual', 400],
+        ['m4_calc', 'm4_actual', 300],
+        ['m5_calc', 'm5_actual', 100],
+    ];
+    const cappedSum = caps.reduce((total, [calcKey, actualKey, cap]) => {
+        const val = Number(item[calcKey] ?? item[actualKey] ?? 0);
+        return total + Math.min(Math.max(val, 0), cap);
+    }, 0);
+    return Math.min(cappedSum || Number(item.total_score || 0), 2000);
 }
 
 function isScorePassing(item) {
@@ -129,13 +205,17 @@ function isScorePassing(item) {
 
 function updateKPIs(data, totalLecturersCount = 0) {
     const submittedCount = data.length;
+    const uniqueProfs = new Set(data.map(item => item.professor_id || item.id).filter(Boolean)).size;
     let passCount = 0;
     let pendingCount = 0;
     let totalCalcScoreSum = 0;
+    let totalActualScoreSum = 0;
 
     data.forEach(item => {
         const totalCalc = getTotalCalculatedScore(item);
+        const totalActual = Number(item.m1_actual || 0) + Number(item.m2_actual || 0) + Number(item.m3_actual || 0) + Number(item.m4_actual || 0) + Number(item.m5_actual || 0);
         totalCalcScoreSum += totalCalc;
+        totalActualScoreSum += totalActual;
 
         if (isScorePassing(item)) passCount++;
         if (['PENDING', 'DRAFT', ''].includes(String(item.status || '').toUpperCase())) pendingCount++;
@@ -143,10 +223,14 @@ function updateKPIs(data, totalLecturersCount = 0) {
 
     const passRate = submittedCount > 0 ? ((passCount / submittedCount) * 100).toFixed(1) : '0.0';
     const avgCalc = submittedCount > 0 ? (totalCalcScoreSum / submittedCount).toFixed(1) : '0.0';
+    const avgActual = submittedCount > 0 ? (totalActualScoreSum / submittedCount).toFixed(1) : '0.0';
 
-    if (document.getElementById('kpi-total-faculty')) document.getElementById('kpi-total-faculty').innerText = `${submittedCount} คน`;
+    if (document.getElementById('kpi-total-faculty')) document.getElementById('kpi-total-faculty').innerText = `${submittedCount} รายการ`;
+    if (document.getElementById('kpi-unique-faculty')) document.getElementById('kpi-unique-faculty').innerText = `อาจารย์ที่มีข้อมูล ${uniqueProfs} คน`;
     if (document.getElementById('kpi-pass-rate')) document.getElementById('kpi-pass-rate').innerText = `${passRate}%`;
+    if (document.getElementById('kpi-pass-count')) document.getElementById('kpi-pass-count').innerText = `${passCount} คนผ่านเกณฑ์`;
     if (document.getElementById('kpi-avg-score')) document.getElementById('kpi-avg-score').innerText = avgCalc;
+    if (document.getElementById('kpi-actual-avg')) document.getElementById('kpi-actual-avg').innerText = `คะแนนจริงเฉลี่ย ${avgActual}`;
     if (document.getElementById('kpi-pending')) document.getElementById('kpi-pending').innerText = `${pendingCount} รายการ`;
 }
 
@@ -179,13 +263,22 @@ function renderTable(data) {
             statusBadge = `<span class="badge-status status-pending"><i class="fa fa-clock-o"></i> รอตรวจ</span>`;
         }
 
+        const dept = item.department || 'วิทยาการคอมพิวเตอร์';
+        const termLabel = (item.semester && item.academic_year) ? `ภาค ${item.semester}/${item.academic_year}` : '—';
+        const inspectAction = canInspectWorkloads()
+            ? `<button class="btn-action btn-inspect" onclick="openInspectModal('${profId}')"><i class="fa fa-search"></i> ตรวจสอบ</button>`
+            : `<span style="color:#64748b; font-size:12px;">ดูภาพรวมเท่านั้น</span>`;
+
         return `
             <tr>
                 <td style="text-align:left;">
                     <b>${name}</b><br>
                     <small style="color:#666;">${position}</small>
                 </td>
-                <td><span class="track-tag track-regular">ภาคปกติ</span></td>
+                <td>
+                    <span class="track-tag track-regular">${dept}</span><br>
+                    <small style="color:#64748b;">${termLabel}</small>
+                </td>
                 <td><b>${Number(item.credits || 0).toFixed(1)}</b></td>
                 <td><b>${Number(item.m1_calc || 0).toFixed(0)}</b> <small style="color:#888;">(${Number(item.m1_actual || 0).toFixed(0)})</small></td>
                 <td><b>${Number(item.m2_calc || 0).toFixed(0)}</b> <small style="color:#888;">(${Number(item.m2_actual || 0).toFixed(0)})</small></td>
@@ -195,11 +288,7 @@ function renderTable(data) {
                 <td style="color:#555;">${totalActual.toFixed(0)}</td>
                 <td><b style="color:#8C1D24;">${totalCalc.toFixed(0)}</b></td>
                 <td>${statusBadge}</td>
-                <td>
-                    <button class="btn-action btn-inspect" onclick="openInspectModal('${profId}')">
-                        <i class="fa fa-search"></i> ตรวจสอบ
-                    </button>
-                </td>
+                <td>${inspectAction}</td>
             </tr>
         `;
     }).join('');
@@ -554,13 +643,14 @@ async function openInspectModal(profId) {
     }
 
     const submissionId = lecturer.submission_id;
+    const canApproveReject = submissionId && canReviewSubmissions() && String(lecturer.status || '').toUpperCase() !== 'APPROVED';
     html += `
       <div style="margin-top:24px; padding-top:16px; border-top:1px solid #e2e8f0; display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap;">
         <button style="background:#0284c7; color:white; border:none; padding:10px 18px; border-radius:6px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-size:14px; box-shadow:0 1px 3px rgba(0,0,0,0.1);" onclick="exportTeacherCSV()">
           <i class="fa fa-download"></i> ดาวน์โหลดภาระงานอาจารย์ (CSV)
         </button>
         <div style="display:flex; gap:12px;">
-          ${submissionId ? `
+          ${canApproveReject ? `
             <button style="background:#b91c1c; color:white; border:none; padding:10px 20px; border-radius:6px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;" onclick="changeSubmissionStatus('${submissionId}', 'REJECTED')">
               <i class="fa fa-reply"></i> ส่งกลับแก้ไข
             </button>
@@ -767,7 +857,7 @@ function exportCSV() {
     let csv = "\uFEFF"; // UTF-8 BOM
     csv += "รายงานสรุปคะแนนภาระงานอาจารย์ (สาขาวิชาวิทยาการคอมพิวเตอร์)\n";
     csv += `รอบการประเมิน,${termVal}\n\n`;
-    csv += "ชื่อ-สกุล,ตำแหน่ง,โครงการที่สอน,หน่วยกิตสอน,หมวด 1 (สอน) คำนวณ,หมวด 1 จริง,หมวด 2 (วิชาการ) คำนวณ,หมวด 2 จริง,หมวด 3 (บริหาร) คำนวณ,หมวด 3 จริง,หมวด 4 (บริการ) คำนวณ,หมวด 4 จริง,หมวด 5 (พิเศษ) คำนวณ,รวมคะแนนจริง,รวมคะแนนคำนวณ (Max 2000),ผลประเมิน,สถานะอนุมัติ\n";
+    csv += "ชื่อ-สกุล,ตำแหน่ง,ภาควิชา,ภาค/ปีการศึกษา,หน่วยกิตสอน,หมวด 1 (สอน) คำนวณ,หมวด 1 จริง,หมวด 2 (วิชาการ) คำนวณ,หมวด 2 จริง,หมวด 3 (บริหาร) คำนวณ,หมวด 3 จริง,หมวด 4 (บริการ) คำนวณ,หมวด 4 จริง,หมวด 5 (พิเศษ) คำนวณ,รวมคะแนนจริง,รวมคะแนนคำนวณ (Max 2000),ผลประเมิน,สถานะอนุมัติ\n";
 
     const escapeCsv = (val) => {
         if (val === null || val === undefined) return '""';
@@ -778,6 +868,8 @@ function exportCSV() {
     globalLecturersData.forEach(item => {
         const name = item.name || `${item.title || ''}${item.first_name_th || ''} ${item.last_name_th || ''}`.trim() || 'ไม่ระบุชื่อ';
         const position = item.position || item.academic_rank || 'อาจารย์';
+        const dept = item.department || 'วิทยาการคอมพิวเตอร์';
+        const termText = (item.semester && item.academic_year) ? `${item.semester}/${item.academic_year}` : termVal;
         const credits = Number(item.credits || 0).toFixed(1);
         const m1Calc = Number(item.m1_calc || 0).toFixed(1);
         const m1Act = Number(item.m1_actual || 0).toFixed(1);
@@ -793,7 +885,7 @@ function exportCSV() {
         const passText = isScorePassing(item) ? "ผ่านเกณฑ์" : "ต่ำกว่าเกณฑ์";
         const statusText = String(item.status || '').toUpperCase() === 'APPROVED' ? "อนุมัติแล้ว" : (String(item.status || '').toUpperCase() === 'REJECTED' ? "ส่งกลับแก้ไข" : "รอตรวจ");
 
-        csv += `${escapeCsv(name)},${escapeCsv(position)},"ภาคปกติ",${credits},${m1Calc},${m1Act},${m2Calc},${m2Act},${m3Calc},${m3Act},${m4Calc},${m4Act},${m5Calc},${totalAct},${totalCalc},${escapeCsv(passText)},${escapeCsv(statusText)}\n`;
+        csv += `${escapeCsv(name)},${escapeCsv(position)},${escapeCsv(dept)},${escapeCsv(termText)},${credits},${m1Calc},${m1Act},${m2Calc},${m2Act},${m3Calc},${m3Act},${m4Calc},${m4Act},${m5Calc},${totalAct},${totalCalc},${escapeCsv(passText)},${escapeCsv(statusText)}\n`;
     });
 
     downloadCsvBlob(csv, `สรุปภาระงานอาจารย์_${termVal}.csv`);

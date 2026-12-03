@@ -256,6 +256,34 @@ class DashboardTests(unittest.TestCase):
         self.assertIn('FROM thesis_supervisions WHERE submission_id = ws.id AND is_selected IS TRUE', query)
         self.assertIn('FROM student_project_supervisions WHERE submission_id = ws.id AND is_selected IS TRUE', query)
 
+    def test_dashboard_applies_category_caps_and_total_cap(self):
+        from unittest.mock import Mock
+        from app.routers.workloads import get_officer_dashboard
+        cursor = Mock()
+        cursor.fetchall.return_value = [{
+            'm1_actual': 1200, 'm1_calc': 1200,
+            'm2_actual': 1000, 'm2_calc': 1000,
+            'm3_actual': 500, 'm3_calc': 500,
+            'm4_actual': 350, 'm4_calc': 350,
+            'm5_actual': 150, 'm5_calc': 150,
+        }]
+        conn = Mock()
+        conn.cursor.return_value = cursor
+
+        rows = get_officer_dashboard(
+            current_user={'id': 'reviewer', 'role': 'reviewer'},
+            conn=conn,
+        )
+
+        row = rows[0]
+        self.assertEqual(row['m1_calc'], 900.0)
+        self.assertEqual(row['m2_calc'], 900.0)
+        self.assertEqual(row['m3_calc'], 400.0)
+        self.assertEqual(row['m4_calc'], 300.0)
+        self.assertEqual(row['m5_calc'], 100.0)
+        self.assertEqual(row['total_actual'], 3200.0)
+        self.assertEqual(row['total_calc'], 2000.0)
+
     def test_ownership_and_locked_submission(self):
         from unittest.mock import Mock
         cursor = Mock()
@@ -267,6 +295,7 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(cursor.execute.call_args.args[1][-1], 'owner')
         with self.assertRaises(HTTPException):
             key_parts('professors:00000000-0000-0000-0000-000000000001')
+        check_editable('REJECTED')
         with self.assertRaises(HTTPException):
             check_editable('APPROVED')
 
