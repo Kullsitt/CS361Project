@@ -32,6 +32,46 @@
 - `node scripts/export-workload-rules.cjs --check`
 - `python tests/test_dashboard_api.py` ทดสอบโดยไม่เปิดฐานข้อมูล
 - `python tests/test_dashboard_database.py` ใช้ PostgreSQL จริง แต่สร้าง TEMP tables จำลอง schema และ rollback ทั้งหมด ไม่แก้ไข public tables
+- `python tests/test_manage_test_data.py` ตรวจการสร้างบัญชีและรายการทดสอบโดยไม่เชื่อมฐานข้อมูล
+
+## ข้อมูลสำหรับ load test
+
+`scripts/manage_test_data.py` สร้างบัญชีสมมติ 10 บัญชีและรายการภาระงาน 100 แถว
+ในฐานข้อมูลที่กำหนดใน `backend/.env` โดยไม่รัน migration ห้ามใช้บัญชีหรือข้อมูลผู้ใช้จริง
+
+สำหรับ staging ที่แยกจาก production ให้ตรวจ `.env` แล้วรัน:
+
+```text
+python scripts/manage_test_data.py seed
+```
+
+ชื่อ DB ที่ไม่มีคำแยก `stage`, `staging`, `test` หรือ `testing` ต้องยืนยันแบบ explicit
+ก่อนเขียนข้อมูล โดยตรวจทั้งชื่อ DB และ host ที่กำหนดใน `.env`:
+
+```text
+python scripts/manage_test_data.py seed --allow-production --confirm-production-db <DB_NAME> --confirm-production-host <DB_HOST>
+```
+
+การใช้ `--allow-production` กับ production อาจทำให้ข้อมูลทดสอบปรากฏต่อผู้ใช้จริงหรือ
+กระทบระบบระหว่างทดสอบโหลด ควรสำรองข้อมูลและทดสอบในช่วงที่ได้รับอนุญาตก่อน
+คำสั่ง seed ใช้ transaction เดียว; ถ้าสร้างรายการใดไม่สำเร็จจะ rollback ทั้งชุด
+รหัสผ่านสุ่มจะแสดงครั้งเดียวในผลลัพธ์และไม่ถูกบันทึกลงไฟล์ ให้เก็บ run ID สำหรับลบ
+หลังทดสอบ:
+
+```text
+python scripts/manage_test_data.py cleanup --run-id <RUN_ID>
+```
+
+สำหรับฐานข้อมูลที่ไม่ใช่ staging ให้เพิ่ม `--allow-production` และยืนยันชื่อ DB/host
+เช่นเดียวกับคำสั่ง seed:
+
+```text
+python scripts/manage_test_data.py cleanup --run-id <RUN_ID> --allow-production --confirm-production-db <DB_NAME> --confirm-production-host <DB_HOST>
+```
+
+Cleanup จำกัดเป้าหมายด้วยอีเมล
+`frws-loadtest-<RUN_ID>-...@example.test` และลบเฉพาะภาระงาน/ชุดภาระงานของบัญชีเหล่านั้น
+ต้องผ่าน dashboard migration ที่ API รุ่นนี้ต้องใช้ก่อนรัน seed
 
 ## ข้อจำกัดที่ต้องทราบ
 
