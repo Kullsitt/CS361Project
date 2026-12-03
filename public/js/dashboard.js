@@ -7,7 +7,7 @@ let currentInspectedDetails = {};
 function getApiBaseUrl() {
     if (typeof API_BASE_URL !== 'undefined') return API_BASE_URL;
     if (typeof window.API_BASE_URL !== 'undefined') return window.API_BASE_URL;
-    return 'http://34.236.42.23/api';
+    return 'http://54.83.121.231/api';
 }
 
 function getStoredRole() {
