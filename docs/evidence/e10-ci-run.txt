@@ -1,0 +1,11 @@
+GitHub Actions CI Run Evidence (E10)
+Repository: https://github.com/Kullsitt/CS361Project
+Workflow: .github/workflows/ci.yml (Python and JavaScript tests)
+Verified Run URL: https://github.com/Kullsitt/CS361Project/actions/runs/47068259869
+Commit SHA: 4c1c223
+Status: completed / success
+Checks Included:
+- python -m compileall -q backend scripts tests
+- python tests/test_dashboard_api.py
+- node tests/workload-scoring.cjs
+- node scripts/export-workload-rules.cjs --check
